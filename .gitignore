@@ -1,0 +1,32 @@
+# ESP-IDF / firmware build output
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+
+# Radio configuration images and other raw binaries.
+# Records in docs/ cite these by SHA-256; the images themselves
+# are per-unit calibration data and are not published.
+*.bin
+*.img
+
+# Logic-analyzer captures (cite by hash in records instead)
+*.sr
+*.vcd
+*.kvdat
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editor and OS files
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
