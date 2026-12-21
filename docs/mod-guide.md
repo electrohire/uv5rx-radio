@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # UV-5RX modification guide
 
 **Status: IN PROGRESS (skeleton, 2026-12-21).** This guide is being

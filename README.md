@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # UV-5RX MPCodec Radio
 
 An open reverse-engineering and firmware project that rebuilds a
@@ -147,7 +152,6 @@ licensed amateur operators working on their own radios.
 
 ## License
 
-Apache License 2.0; see [`LICENSE`](LICENSE). Copyright Axiovex
-Systems, LLC. Contributions are welcome; see
+Apache License 2.0; see [`LICENSE`](LICENSE). Copyright ElectroHire, Inc. Contributions are welcome; see
 [`CONTRIBUTING.md`](CONTRIBUTING.md) and the project's
 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).

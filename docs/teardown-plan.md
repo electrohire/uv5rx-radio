@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Baofeng UV-5RX internal-firmware MPCodec teardown plan
 
 Date: 2026-12-16

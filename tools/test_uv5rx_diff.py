@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
 """Host tests for uv5rx_diff.py, using synthetic image pairs.
 
 No radio involved. Run: python3 -m unittest test_uv5rx_diff -v

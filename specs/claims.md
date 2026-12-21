@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # AEE Claims Register: UV-5RX MPCodec Radio
 
 Spec: [spec.md](./spec.md) | Plan: [plan.md](./plan.md) | Tasks: [tasks.md](./tasks.md)

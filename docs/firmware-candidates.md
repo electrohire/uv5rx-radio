@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # UV-5RX candidate firmware dossier
 
 Date: 2026-12-20. Hobby reverse-engineering spike, throwaway.

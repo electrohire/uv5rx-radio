@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # FD6818B connection guide: what to connect to for a bus capture
 
 Date: 2026-12-21. Purpose: everything Tristen needs, in one place, to hook a

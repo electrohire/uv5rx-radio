@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
 """Byte-level diff for Baofeng 5RX / UV-5RX configuration images.
 
 Companion to uv5rx_readonly_dump.py. Takes two image files captured

@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Feature Specification: UV-5RX MPCodec Radio (own-controller build)
 
 **Feature Branch**: `001-uv5rx-mpcodec-radio`
@@ -442,7 +447,7 @@ substance:
 
 1. **MPCodec stays proprietary, in its own private repo. Everything
    else in this project is open source; the project repo
-   (AXIOVEX/uv5rx-mpcodec-radio) is public.**
+   (electrohire/uv5rx-mpcodec-radio) is public.**
 2. **Revision 1 of the new firmware works exactly as the stock radio
    works (full stock feature parity) with BLE + phone app coupling
    added**, giving our own interface on the phone. The app is an
@@ -669,3 +674,5 @@ surface the matrix covers.
 - **SC-009**: The mod guide passes the TC-28 reproducibility
   review: every identification and connection step in it can be
   followed from the documents and photographs alone.
+
+**Amendment 2 (2026-12-21, ownership):** On the owner's ruling, this project is an ElectroHire, Inc. open-source project; the repository home is electrohire/uv5rx-mpcodec-radio (transferred from the AXIOVEX organization the same day). MPCodec is proprietary to Axiovex Systems, LLC, lives in its own private repository (AXIOVEX/mpcodec), and enters this project only through the owner's private build under FR-043.

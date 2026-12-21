@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # The UV-5RX journey: from a $19.99 handheld to an MPCodec radio
 
 **What this document is.** The complete, dated record of one project:
@@ -561,3 +566,9 @@ the radio on the owner's home bench, capture the FD6818B bus at
 boot and across the tuning matrix, confirm the 0x4829 ID, and
 extract this board's own initialization sequence. Everything
 after that is in the spec's task list, in order.
+
+---
+
+## Ownership note (2026-12-21)
+
+This project was ruled an ElectroHire, Inc. open-source project on 2026-12-21 and the repository was transferred the same day from the AXIOVEX GitHub organization to electrohire/uv5rx-mpcodec-radio. MPCodec itself is proprietary to Axiovex Systems, LLC and lives in its own private repository (AXIOVEX/mpcodec); it is not part of this project. Dated entries above keep the names that were true when they were written.

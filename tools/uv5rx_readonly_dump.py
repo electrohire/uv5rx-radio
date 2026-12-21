@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
 """Read-only configuration capture for a Baofeng 5RX / UV-5RX.
 
 Protocol facts were read on 2026-12-16 from CHIRP's baofeng_wp970i.py

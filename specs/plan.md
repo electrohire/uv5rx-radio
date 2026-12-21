@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Implementation Plan: UV-5RX MPCodec Radio (own-controller build)
 
 **Branch**: `001-uv5rx-mpcodec-radio` | **Date**: 2026-12-21 | **Spec**: [spec.md](./spec.md)

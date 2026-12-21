@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Tasks: UV-5RX MPCodec Radio (own-controller build)
 
 Spec: [spec.md](./spec.md) | Plan: [plan.md](./plan.md) | Claims: [claims.md](./claims.md)

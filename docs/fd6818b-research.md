@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # FD6818B RF transceiver research
 
 Date: 2026-12-21. Purpose: identify the RF chip found on Tristen's UV-5RX board

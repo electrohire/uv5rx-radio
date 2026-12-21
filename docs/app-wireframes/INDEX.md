@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Android app wireframes: UV-5RX Companion (rev 1)
 
 Rendered HTML wireframes, greyscale, phone-shaped, Android Material chrome.

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
 """Host tests for uv5rx_readonly_dump.py against a synthetic mock radio.
 
 The mock implements the byte sequence CHIRP's download expects. It

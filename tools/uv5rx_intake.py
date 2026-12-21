@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
 """Multi-unit intake for Baofeng 5RX / UV-5RX configuration captures.
 
 Wraps uv5rx_readonly_dump.py: for a new physical unit it takes the

@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Unit 1 unknowns census: every byte region not yet attributed
 
 Unit: Baofeng UV-5RX, S/N 5RX251241703. Image:
