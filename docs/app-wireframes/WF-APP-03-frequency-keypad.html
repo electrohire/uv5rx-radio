@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-03 Frequency entry keypad</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:16px;overflow:hidden}
+.entry{border:2px solid #333;border-radius:10px;padding:14px;text-align:center;margin-bottom:10px}
+.entry .freq{font-size:36px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.entry .cur{color:#999}
+.verdict{border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:12px;border:1px solid #666;background:#f2f2f2}
+.verdict.err{border:2px solid #111;background:#e6e6e6}
+.verdict b{display:block;font-size:14px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.key{border:2px solid #888;border-radius:10px;text-align:center;padding:15px 0;font-size:21px;background:#fafafa}
+.key.fn{font-size:14px;background:#eee}
+.row{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;text-align:center;border:2px solid #222;border-radius:8px;padding:12px;font-size:15px;background:#fff}
+.btn.primary{background:#333;color:#fff}
+.hist{font-size:12px;color:#555;margin-top:12px;border-top:1px dashed #aaa;padding-top:9px}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+</style></head><body>
+<h1>WF-APP-03 &mdash; Frequency entry keypad</h1>
+<div class="sub">Direct entry for VFO A (from WF-APP-02) &middot; Three validation states shown &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note"><b>Entry model</b>Same as the radio&rsquo;s own keypad: digits fill left to right in MHz, stored in 10 Hz units. Six digits complete an entry (146.520); the last two digits are 10 Hz / 100 Hz places.</div>
+  <div class="note"><b>Band validation</b>Checked against the radio&rsquo;s stored band limits (VHF 136&ndash;174, 1.25 m 200&ndash;260, UHF 400&ndash;520 MHz on unit 1). The app reads the limits from the radio, never hardcodes them.</div>
+  <div class="note"><b>State shown: ERROR</b>118.0000 is enterable on the radio (it receives there) but sits outside every stored band, so Set is blocked in the app with the reason spelled out. Owner decision point: allow RX-only entry with a warning instead?</div>
+ </div>
+ <div class="phone">
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#8592;</span><span>Set VFO A frequency</span><span class="sub2">MHz</span></div>
+  <div class="body">
+   <div class="entry"><div class="freq">118.000<span class="cur">_</span></div><div style="font-size:12px;color:#555">Entering &middot; 7 of 8 digits &middot; step 2.5 kHz</div></div>
+   <div class="verdict err"><b>&#10007; Outside stored bands</b>118.0000 MHz is outside this radio&rsquo;s stored limits (136&ndash;174 / 200&ndash;260 / 400&ndash;520). The radio itself accepts it for receive; the app will not set it in rev 1.</div>
+   <div class="pad">
+     <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+     <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+     <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+     <div class="key fn">&#9003; DEL</div><div class="key">0</div><div class="key fn">CLR</div>
+   </div>
+   <div class="row"><a class="btn">Cancel</a><a class="btn primary" style="opacity:.35">Set VFO A</a></div>
+   <div class="hist">Other states (same frame): <b>Valid</b> &mdash; &ldquo;&#10003; In band 144&ndash;148 &middot; simplex &middot; Set VFO A&rdquo; enabled. <b>Incomplete</b> &mdash; verdict area reads &ldquo;Keep typing &middot; 3 more digits&rdquo;, Set disabled.</div>
+  </div>
+  <div class="bnav">
+   <div class="on"><span class="ic">&#128225;</span>Radio</div>
+   <div><span class="ic">&#9776;</span>Channels</div>
+   <div><span class="ic">&#9993;</span>Messages</div>
+   <div><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Step size</b>Entry snaps to the radio&rsquo;s step setting (menu 1, 2.5 kHz on unit 1). Off-step digits are rounded on Set, and the rounding is shown before confirming.</div>
+  <div class="note"><b>Write path</b>Set writes the 8-digit field of the VFO record over BLE and reads it back; the main screen shows the radio&rsquo;s confirmed value, not the typed one.</div>
+  <div class="note"><b>TX inhibit note</b>If the entered frequency is in a receive-only segment, the verdict adds &ldquo;TX will be inhibited by the radio&rdquo; rather than blocking entry.</div>
+ </div>
+</div>
+</body></html>

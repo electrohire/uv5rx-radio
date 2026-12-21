@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-08 Firmware update</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:14px 16px;overflow:hidden}
+.tile{border:1px solid #999;border-radius:10px;padding:12px 14px;margin-bottom:11px}
+.tile .lab{font-size:11px;color:#555;letter-spacing:.5px}
+.tile .big{font-size:21px;font-weight:700}
+.tile .small{font-size:12px;color:#555}
+.seg{display:flex;border:2px solid #333;border-radius:8px;overflow:hidden;margin-bottom:11px}
+.seg div{flex:1;text-align:center;padding:9px 0;font-size:13px;background:#fff}
+.seg div.on{background:#333;color:#fff;font-weight:700}
+.prog{height:16px;border:2px solid #333;border-radius:8px;overflow:hidden;background:#eee}
+.prog i{display:block;height:100%;background:#555;width:46%}
+.phase{display:flex;gap:8px;font-size:12px;margin-top:10px}
+.phase span{flex:1;text-align:center;border:1px solid #999;border-radius:6px;padding:5px 0;background:#f6f6f6}
+.phase span.done{background:#ddd}
+.phase span.now{background:#333;color:#fff;border-color:#333}
+.btn{display:block;text-align:center;border:2px solid #222;border-radius:8px;padding:12px;font-size:15px;background:#fff;margin-top:8px}
+.btn.primary{background:#333;color:#fff}
+.warn{border:1px dashed #666;border-radius:8px;padding:10px 12px;font-size:12px;background:#f7f7f7}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+</style></head><body>
+<h1>WF-APP-08 &mdash; Firmware update (OTA)</h1>
+<div class="sub">BLE transfer in progress &middot; A/B partitions, signed images, rollback &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note"><b>Two paths</b>BLE OTA is the required field path (spec FR-021): no Wi-Fi infrastructure assumed. Wi-Fi OTA is the bench path and is offered only when the radio is on a known network.</div>
+  <div class="note"><b>Phases</b>Transfer &rarr; Verify (signature + hash) &rarr; Reboot into the new slot &rarr; Health check. The progress bar tracks transfer bytes only; verify and health check are discrete states, not fake percentages.</div>
+  <div class="note"><b>Rollback note</b>The previous firmware stays in the other A/B slot. If the new build fails its boot health check, the radio returns to it automatically and the app reports &ldquo;Update failed &mdash; radio restored 0.1.0&rdquo;.</div>
+ </div>
+ <div class="phone">
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#8592;</span><span>Firmware update</span><span class="sub2">OTA</span></div>
+  <div class="body">
+   <div class="tile"><div class="lab">INSTALLED</div><div class="big">0.1.0 (rev 1)</div><div class="small">Slot A &middot; signed &middot; health check passed</div></div>
+   <div class="tile"><div class="lab">AVAILABLE</div><div class="big">0.2.0</div><div class="small">1,048,576 bytes &middot; SHA-256 verified on phone &middot; release notes &rsaquo;</div></div>
+   <div class="seg"><div class="on">Update over BLE</div><div>Update over Wi-Fi</div></div>
+   <div class="tile"><div class="lab">TRANSFERRING TO SLOT B</div>
+     <div class="prog" style="margin-top:7px"><i></i></div>
+     <div class="small" style="margin-top:6px">482,344 / 1,048,576 bytes &middot; 46% &middot; ~38 s remaining &middot; keep the phone near the radio</div>
+     <div class="phase"><span class="now">Transfer</span><span>Verify</span><span>Reboot</span><span>Health check</span></div>
+   </div>
+   <div class="warn"><b>Safe window:</b> the radio will not transmit during the update, and the update will not start while a message rendezvous is due within 5 minutes. Battery 87% &mdash; above the 30% minimum.</div>
+   <a class="btn">Cancel update</a>
+  </div>
+  <div class="bnav">
+   <div><span class="ic">&#128225;</span>Radio</div>
+   <div><span class="ic">&#9776;</span>Channels</div>
+   <div><span class="ic">&#9993;</span>Messages</div>
+   <div class="on"><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Preconditions</b>Start is blocked below 30% battery, during transmit, or with a rendezvous due. Each block is explained in the warning area, never as a bare disabled button.</div>
+  <div class="note"><b>Cancel semantics</b>Cancel during Transfer simply stops; the partial slot is discarded. After Reboot there is no cancel &mdash; the health check and rollback own the outcome.</div>
+  <div class="note"><b>Anti-rollback</b>Signed images with a version floor (spec FR-024): the app refuses images older than the installed anti-rollback counter and says so in plain language.</div>
+ </div>
+</div>
+</body></html>

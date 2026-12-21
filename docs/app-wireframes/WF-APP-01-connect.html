@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-01 Connect</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:16px;overflow:hidden}
+.card{border:2px solid #333;border-radius:10px;padding:14px;margin-bottom:14px;background:#fafafa}
+.card.dim{border-color:#aaa;background:#f2f2f2;color:#555}
+.row{display:flex;justify-content:space-between;align-items:center}
+.big{font-size:19px;font-weight:700}.small{font-size:12px;color:#555}
+.badge{display:inline-block;border:1px solid #555;border-radius:9px;padding:1px 8px;font-size:11px;background:#eee}
+.badge.solid{background:#333;color:#fff;border-color:#333}
+.btn{display:block;text-align:center;border:2px solid #222;border-radius:8px;padding:12px;font-size:15px;background:#fff;margin-top:10px}
+.btn.primary{background:#333;color:#fff}
+.btn.disabled{border-color:#bbb;color:#aaa}
+.scanline{border:1px dashed #999;border-radius:8px;padding:11px 12px;margin-bottom:9px;display:flex;justify-content:space-between;font-size:13px}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid #bbb;border-top-color:#333;border-radius:50%;vertical-align:-2px;margin-right:7px}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+.stateflow{display:flex;gap:5px;margin:12px 0 2px}
+.stateflow span{flex:1;text-align:center;font-size:10px;border:1px solid #999;border-radius:6px;padding:5px 0;background:#f6f6f6}
+.stateflow span.on{background:#333;color:#fff;border-color:#333}
+</style></head><body>
+<h1>WF-APP-01 &mdash; Connect</h1>
+<div class="sub">UV-5RX Companion (Android) &middot; Rev-1 stock-parity firmware + BLE coupling &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note"><b>Radio card</b>Populated from the BLE advertisement + first config read: model string from memory firmware field (HN5RV011), serial from the unit label record.</div>
+  <div class="note"><b>Pairing state machine</b>Scanning &rarr; Found &rarr; Connecting &rarr; Connected. Mirrors the BLE GATT link state only; the radio works standalone when unpaired.</div>
+  <div class="note"><b>Permissions</b>Android BLE requires Nearby Devices permission (Android 12+). Requested on first scan tap, never at install.</div>
+ </div>
+ <div class="phone">
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#128225;</span><span>UV-5RX Companion</span><span class="sub2">No radio connected</span></div>
+  <div class="body">
+   <div class="row"><span class="big"><span class="spin"></span>Scanning for radios&hellip;</span><span class="badge">BLE</span></div>
+   <div class="stateflow"><span class="on">Scanning</span><span>Found</span><span>Connecting</span><span>Connected</span></div>
+   <div style="height:12px"></div>
+   <div class="card">
+     <div class="row"><span class="big">UV-5RX &middot; &ldquo;Tristen 5RX&rdquo;</span><span class="badge solid">Strong &minus;52 dBm</span></div>
+     <div class="small" style="margin-top:5px">Firmware field HN5RV011 &middot; Board 5RM3.V03.6 &middot; S/N 5RX251241703</div>
+     <div class="small">Bonded &middot; Last connected today 11:02</div>
+     <a class="btn primary">Connect</a>
+   </div>
+   <div class="scanline"><span>Unknown device &middot; 4C:11:22:9A</span><span class="small">&minus;81 dBm</span></div>
+   <div class="scanline"><span>Unknown device &middot; 7E:03:5F:10</span><span class="small">&minus;88 dBm</span></div>
+   <div class="card dim">
+     <div class="big" style="font-size:15px">No radio yet?</div>
+     <div class="small">Power the radio on with the BLE firmware build. The radio advertises as <b>UV5RX-xxxx</b> whenever it is on and not transmitting.</div>
+     <a class="btn disabled">Troubleshoot connection</a>
+   </div>
+  </div>
+  <div class="bnav">
+   <div class="on"><span class="ic">&#128225;</span>Radio</div>
+   <div><span class="ic">&#9776;</span>Channels</div>
+   <div><span class="ic">&#9993;</span>Messages</div>
+   <div><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Unknown devices</b>Non-radio BLE advertisers shown greyed, not connectable from this app. Only the UV5RX service UUID is offered a Connect action.</div>
+  <div class="note"><b>Failure state</b>Connect failure returns to Scanning with the card annotated &ldquo;Connection failed &mdash; radio busy or out of range&rdquo;. No modal dialogs in rev 1.</div>
+  <div class="note"><b>After connect</b>Success routes to WF-APP-02 (Main radio). Bond is stored by Android; reconnect is automatic on app open when the radio is in range.</div>
+ </div>
+</div>
+</body></html>

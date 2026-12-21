@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-10 Semantic messages (PRIVATE BUILD VARIANT)</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.note.priv{background:#e8e8e8;border:2px solid #111}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.privbanner{background:#111;color:#fff;text-align:center;font-size:12px;font-weight:700;letter-spacing:1px;padding:8px 6px}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:14px 16px;overflow:hidden;display:flex;flex-direction:column}
+.ctx{border:1px solid #999;border-radius:8px;padding:8px 11px;font-size:12px;background:#f6f6f6;margin-bottom:12px}
+.msg{max-width:82%;border:2px solid #888;border-radius:12px;padding:9px 11px;margin-bottom:9px;font-size:14px;line-height:1.4}
+.msg .meta{font-size:11px;color:#666;margin-top:5px}
+.msg .sem{display:inline-block;border:1px solid #333;border-radius:7px;padding:0 6px;font-size:10px;background:#fff;margin-right:4px}
+.msg.in{align-self:flex-start;background:#fff}
+.msg.out{align-self:flex-end;background:#e4e4e4;border-color:#333}
+.spacer{flex:1}
+.gauge{border:1px solid #999;border-radius:8px;padding:9px 11px;font-size:12px;margin-bottom:10px}
+.meter{height:10px;border:1px solid #666;border-radius:5px;overflow:hidden;background:#eee;margin-top:5px}
+.meter i{display:block;height:100%;background:#555}
+.compose{display:flex;gap:8px;border-top:2px solid #bbb;padding-top:10px}
+.compose .inp{flex:1;border:2px solid #888;border-radius:8px;padding:10px 12px;font-size:14px;color:#555}
+.compose .send{border:2px solid #222;background:#333;color:#fff;border-radius:8px;padding:10px 16px;font-size:14px}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+</style></head><body>
+<h1>WF-APP-10 &mdash; Semantic messages</h1>
+<div class="sub">PRIVATE BUILD VARIANT &middot; MPCodec engaged &middot; Not part of the public open-source design &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note priv"><b>PRIVATE BUILD VARIANT</b>This frame exists only in the owner&rsquo;s codec build. The public app ships WF-APP-09 in this slot. Nothing on this frame is required for the public system to be complete.</div>
+  <div class="note"><b>What changes</b>Same conversation surface, same modem, same rendezvous. The difference is the payload: messages are carried as semantic units against shared state instead of raw text, and each bubble reports the actual on-air bits and joules.</div>
+  <div class="note"><b>Honesty rule</b>Every number shown is the measured wire total with all overhead charged, never a payload-only rate. If the codec cannot beat the text baseline on a message, the frame says so and sends text.</div>
+ </div>
+ <div class="phone">
+  <div class="privbanner">&#128274; PRIVATE BUILD &middot; MPCODEC ENGAGED &middot; NOT IN PUBLIC RELEASE</div>
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#9993;</span><span>Messages &middot; KE8XXX</span><span class="sub2">Codec: shared state in sync</span></div>
+  <div class="body">
+   <div class="ctx">Peer <b>KE8XXX</b> &middot; FSK 2.4K &middot; plaintext semantic profile, station ID in every frame &middot; dictionary v12 &middot; state repair: none pending</div>
+   <div class="msg in">Arrived at the trailhead. Wind is picking up, heading to the north ridge.<div class="meta"><span class="sem">SEMANTIC</span>Received 10:42 &middot; decoded exactly &middot; 61 bits on air</div></div>
+   <div class="msg out">Copy that. I will monitor this frequency until 14:00, then switch to the rendezvous schedule.<div class="meta"><span class="sem">SEMANTIC</span>Sent 10:44 &middot; ACK &middot; 74 bits on air vs 214 as text &middot; 0.3 J TX</div></div>
+   <div class="msg in">Sounds good. Battery here is at 80 percent.<div class="meta"><span class="sem">SEMANTIC</span>Received 10:45 &middot; decoded exactly</div></div>
+   <div class="gauge"><b>Session gauge</b> &middot; semantic vs best compressed text, all overhead charged<div class="meter"><i style="width:41%"></i></div><div style="margin-top:4px">Running total: 41% of the text baseline &middot; gate target &le; 60% (medium/long messages)</div></div>
+   <div class="spacer"></div>
+   <div class="compose"><div class="inp">Type or dictate a message&hellip;</div><a class="send">Send</a></div>
+   <div style="font-size:11px;color:#777;margin-top:7px">Per-message readout before sending: est. bits and joules, semantic vs text &middot; fallback to text is automatic and shown</div>
+  </div>
+  <div class="bnav">
+   <div><span class="ic">&#128225;</span>Radio</div>
+   <div><span class="ic">&#9776;</span>Channels</div>
+   <div class="on"><span class="ic">&#9993;</span>Messages</div>
+   <div><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Indicators specified</b>Per message: semantic/text mode chip, exact on-air bits, TX joules, exact-decode confirmation. Per session: the running ratio against the compressed-text baseline and the gate line it is judged by.</div>
+  <div class="note"><b>Dictation</b>The compose field offers voice input in this build only, feeding the recognizer path. The public build&rsquo;s compose is text-only (WF-APP-09).</div>
+  <div class="note"><b>Publication</b>This frame is published in the repo as a labeled variant so the paper can show the private surface; the codec itself, its dictionary and its build stay proprietary and out of the repo.</div>
+ </div>
+</div>
+</body></html>

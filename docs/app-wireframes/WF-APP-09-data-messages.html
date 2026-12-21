@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-09 Data messages (public build)</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:14px 16px;overflow:hidden;display:flex;flex-direction:column}
+.ctx{border:1px solid #999;border-radius:8px;padding:8px 11px;font-size:12px;background:#f6f6f6;margin-bottom:12px}
+.msg{max-width:82%;border:2px solid #888;border-radius:12px;padding:9px 11px;margin-bottom:9px;font-size:14px;line-height:1.4}
+.msg .meta{font-size:11px;color:#666;margin-top:5px}
+.msg.in{align-self:flex-start;background:#fff}
+.msg.out{align-self:flex-end;background:#e4e4e4;border-color:#333}
+.msg.queued{border-style:dashed;background:#fafafa}
+.spacer{flex:1}
+.compose{display:flex;gap:8px;border-top:2px solid #bbb;padding-top:10px}
+.compose .inp{flex:1;border:2px solid #888;border-radius:8px;padding:10px 12px;font-size:14px;color:#555}
+.compose .send{border:2px solid #222;background:#333;color:#fff;border-radius:8px;padding:10px 16px;font-size:14px}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+</style></head><body>
+<h1>WF-APP-09 &mdash; Data messages (public build)</h1>
+<div class="sub">Plain text over the FD6818B FSK modem &middot; This screen ships in the open-source build &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note"><b>What this is</b>The public build&rsquo;s messaging: ordinary text carried as FSK packets by the radio&rsquo;s own modem (registers 0x58&ndash;0x5F, hardware CRC, 1.2K/2.4K). No semantic codec, no compression claims &mdash; this is the complete messaging experience without MPCodec.</div>
+  <div class="note"><b>Energy readout</b>Each sent message shows its measured transmit energy (joules priced from TX time &times; PA draw). This is the baseline the private build&rsquo;s numbers are compared against.</div>
+  <div class="note"><b>Delivery states</b>Sent (ACK received), Queued (radio in store-and-forward, peer not yet heard), Failed (no ACK after retries). States come from the radio, not the phone.</div>
+ </div>
+ <div class="phone">
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#9993;</span><span>Messages &middot; KE8XXX</span><span class="sub2">223.580 MHz data</span></div>
+  <div class="body">
+   <div class="ctx">Peer <b>KE8XXX</b> &middot; FSK 2.4K &middot; plaintext, station ID in every frame (amateur rules) &middot; link: strong</div>
+   <div class="msg in">Arrived at the trailhead. Wind is picking up, heading to the north ridge.<div class="meta">Received 10:42 &middot; RSSI &minus;91 dBm &middot; CRC ok</div></div>
+   <div class="msg out">Copy that. I will monitor this frequency until 14:00, then switch to the rendezvous schedule.<div class="meta">Sent 10:44 &middot; ACK &middot; 214 bits on air &middot; 0.9 J TX</div></div>
+   <div class="msg in">Sounds good. Battery here is at 80 percent.<div class="meta">Received 10:45 &middot; RSSI &minus;93 dBm &middot; CRC ok</div></div>
+   <div class="msg out queued">Will send the weather summary at the next window.<div class="meta">Queued &middot; sends at next rendezvous 11:15 &middot; est. 0.7 J TX</div></div>
+   <div class="spacer"></div>
+   <div class="compose"><div class="inp">Type a message&hellip;</div><a class="send">Send</a></div>
+   <div style="font-size:11px;color:#777;margin-top:7px">Plain text &middot; max 480 chars per message &middot; sent unencrypted on amateur frequencies</div>
+  </div>
+  <div class="bnav">
+   <div><span class="ic">&#128225;</span>Radio</div>
+   <div><span class="ic">&#9776;</span>Channels</div>
+   <div class="on"><span class="ic">&#9993;</span>Messages</div>
+   <div><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Rendezvous</b>Queued messages wait for the agreed listen windows instead of transmitting into silence &mdash; the energy saving is in the schedule, and it works with plain text, no codec required.</div>
+  <div class="note"><b>Frequency context</b>The header pins the data channel in use (223.52&ndash;223.64 MHz digital segment per the program&rsquo;s band plan). Voice VFO operation and data messaging never fight: data uses its configured channel.</div>
+  <div class="note"><b>Public / private line</b>This frame is the whole public story. WF-APP-10 shows the same conversation surface with the proprietary codec engaged, and exists only in the owner&rsquo;s build.</div>
+ </div>
+</div>
+</body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-05 Channel editor</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:14px 16px;overflow:hidden}
+.fld{margin-bottom:11px}
+.fld .lab{font-size:11px;color:#555;letter-spacing:.5px;margin-bottom:4px}
+.inp{border:2px solid #888;border-radius:8px;padding:10px 12px;font-size:16px;font-variant-numeric:tabular-nums;background:#fff}
+.inp.sm{font-size:14px}
+.seg{display:flex;border:2px solid #333;border-radius:8px;overflow:hidden}
+.seg div{flex:1;text-align:center;padding:8px 0;font-size:13px;background:#fff}
+.seg div.on{background:#333;color:#fff;font-weight:700}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.tgl{display:flex;justify-content:space-between;align-items:center;border:1px solid #999;border-radius:8px;padding:9px 12px;margin-bottom:9px;font-size:14px}
+.sw{width:42px;height:22px;border:2px solid #333;border-radius:12px;position:relative;background:#fff}
+.sw i{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#bbb}
+.sw.on{background:#333}.sw.on i{left:21px;background:#fff}
+.btn{display:block;text-align:center;border:2px solid #222;border-radius:8px;padding:12px;font-size:15px;background:#fff;margin-top:8px}
+.btn.primary{background:#333;color:#fff}
+.btn.danger{border-color:#111;color:#111;background:#eee}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+</style></head><body>
+<h1>WF-APP-05 &mdash; Channel editor</h1>
+<div class="sub">Editing CH-001 &middot; Every field of the 16-byte memory record &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note"><b>Record fidelity</b>Every control maps to a field of the channel record: RX/TX frequency (10 Hz units), RX/TX tone, power (byte 14 low bits), bandwidth (byte 15 bit 6), busy lockout (bit 3), scan list (bit 2), and the 7-character name in its separate name area.</div>
+  <div class="note"><b>Save semantics (proven)</b>Saving over an occupied channel on this radio updates only the TX frequency and clears the TX tone; saving to an empty slot writes a full record. The editor warns when a save will behave that way (see note right).</div>
+  <div class="note"><b>Name field</b>7 characters max, the radio&rsquo;s name area width. Character set is the radio&rsquo;s segment-display set; the field counter shows 0/7.</div>
+ </div>
+ <div class="phone">
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#8592;</span><span>Edit channel 001</span><span class="sub2">Slot 1</span></div>
+  <div class="body">
+   <div class="fld"><div class="lab">NAME (7 CHARS)</div><div class="inp sm">CALL 2M<span style="float:right;color:#999">7/7</span></div></div>
+   <div class="row">
+     <div class="fld"><div class="lab">RX FREQUENCY (MHz)</div><div class="inp">146.5200</div></div>
+     <div class="fld"><div class="lab">TX FREQUENCY (MHz)</div><div class="inp">146.5200</div></div>
+   </div>
+   <div class="fld"><div class="lab">TX OFFSET MODE</div><div class="seg"><div class="on">Simplex</div><div>Duplex &minus;</div><div>Duplex +</div></div></div>
+   <div class="row">
+     <div class="fld"><div class="lab">RX TONE</div><div class="seg"><div class="on">None</div><div>CTCSS</div><div>DTCS</div></div></div>
+     <div class="fld"><div class="lab">TX TONE</div><div class="seg"><div class="on">None</div><div>CTCSS</div><div>DTCS</div></div></div>
+   </div>
+   <div class="row">
+     <div class="fld"><div class="lab">TX POWER</div><div class="seg"><div>LOW</div><div class="on">HIGH</div></div></div>
+     <div class="fld"><div class="lab">BANDWIDTH</div><div class="seg"><div class="on">Wide</div><div>Narrow</div></div></div>
+   </div>
+   <div class="tgl"><span>In scan list</span><span class="sw on"><i></i></span></div>
+   <div class="tgl"><span>Busy channel lockout (BCL)</span><span class="sw"><i></i></span></div>
+   <a class="btn primary">Save to radio</a>
+   <a class="btn danger">Delete channel (writes empty)</a>
+  </div>
+  <div class="bnav">
+   <div><span class="ic">&#128225;</span>Radio</div>
+   <div class="on"><span class="ic">&#9776;</span>Channels</div>
+   <div><span class="ic">&#9993;</span>Messages</div>
+   <div><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Occupied-slot warning</b>When editing an occupied channel, a banner above Save reads: &ldquo;This radio updates TX frequency and TX tone first on an occupied channel; other fields apply on the second save.&rdquo; (behavior proven twice, 2026-12-20). Owner may rule the app should double-write automatically.</div>
+  <div class="note"><b>Tone pickers</b>CTCSS opens the standard 50-tone list (67.0&ndash;254.1 Hz, stored in 0.1 Hz); DTCS opens the code list with normal / reversed polarity. Values shown in WF-APP-04 badges.</div>
+  <div class="note"><b>Delete</b>Writes the all-0xFF empty record, exactly what the radio&rsquo;s own DEL-CH does (proven). Confirmation sheet names the channel being erased; no undo.</div>
+ </div>
+</div>
+</body></html>

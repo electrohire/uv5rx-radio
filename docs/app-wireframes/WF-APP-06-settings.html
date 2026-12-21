@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-06 Settings</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:12px 16px;overflow:hidden}
+.grp{font-size:11px;font-weight:700;letter-spacing:1px;color:#555;margin:10px 0 6px}
+.grp:first-child{margin-top:0}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding:8px 2px;font-size:14px}
+.item .v{color:#555;font-size:13px}
+.item .mn{font-size:10px;color:#999;border:1px solid #bbb;border-radius:6px;padding:0 5px;margin-right:7px}
+.sw{width:42px;height:22px;border:2px solid #333;border-radius:12px;position:relative;background:#fff;flex:none}
+.sw i{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#bbb}
+.sw.on{background:#333}.sw.on i{left:21px;background:#fff}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+</style></head><body>
+<h1>WF-APP-06 &mdash; Settings</h1>
+<div class="sub">The stock menu map as phone settings, grouped &middot; Menu numbers kept for cross-reference &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note"><b>Grouping principle</b>The radio&rsquo;s 40+ flat menus are grouped by function, but every row keeps its stock menu number chip so an owner can cross-check against the radio face and the manual.</div>
+  <div class="note"><b>Proven fields</b>SQL (0), SAVE (3), ABR (6), BEEP (8) and TOT (9) were byte-proven in the 2026-12-20 controlled-diff session; their encodings are in the record (TOT: seconds = (raw+1)&times;15, shown here as seconds, never raw).</div>
+  <div class="note"><b>TXP placement</b>TX power is deliberately NOT in this list: it is per-VFO / per-channel on this radio (proven). It lives on WF-APP-02 and WF-APP-05. A greyed row explains why, so nobody hunts for it.</div>
+ </div>
+ <div class="phone">
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#9881;</span><span>Radio settings</span><span class="sub2">Synced &#10003;</span></div>
+  <div class="body">
+   <div class="grp">RADIO</div>
+   <div class="item"><span><span class="mn">0</span>Squelch (SQL)</span><span class="v">3 &rsaquo;</span></div>
+   <div class="item"><span><span class="mn">1</span>Step</span><span class="v">2.5 kHz &rsaquo;</span></div>
+   <div class="item"><span><span class="mn">3</span>Battery save (SAVE)</span><span class="v">3 &rsaquo;</span></div>
+   <div class="item"><span><span class="mn">4</span>VOX</span><span class="sw"><i></i></span></div>
+   <div class="item"><span><span class="mn">9</span>TX timeout (TOT)</span><span class="v">120 s &rsaquo;</span></div>
+   <div class="item"><span><span class="mn">2</span>TX power</span><span class="v" style="font-size:11px">per VFO / channel &mdash; see Radio tab</span></div>
+   <div class="grp">DISPLAY &amp; SOUND</div>
+   <div class="item"><span><span class="mn">6</span>Backlight time (ABR)</span><span class="v">5 &rsaquo;</span></div>
+   <div class="item"><span><span class="mn">7</span>Dual watch (TDR)</span><span class="sw"><i></i></span></div>
+   <div class="item"><span><span class="mn">8</span>Key beep (BEEP)</span><span class="sw on"><i></i></span></div>
+   <div class="item"><span><span class="mn">21/22</span>Display mode A / B</span><span class="v">Freq &rsaquo;</span></div>
+   <div class="item"><span><span class="mn">17</span>Roger beep</span><span class="sw"><i></i></span></div>
+   <div class="grp">SCAN</div>
+   <div class="item"><span><span class="mn">18</span>Scan resume</span><span class="v">TO &rsaquo;</span></div>
+   <div class="item"><span>&nbsp;&nbsp;&nbsp;&nbsp;Start scan</span><span class="v">Opens Radio tab &rsaquo;</span></div>
+   <div class="grp">TONES &amp; DTMF</div>
+   <div class="item"><span><span class="mn">15</span>Voice prompt</span><span class="v">English &rsaquo;</span></div>
+   <div class="item"><span><span class="mn">16</span>DTMF side tone</span><span class="v">DT+ANI &rsaquo;</span></div>
+   <div class="item"><span><span class="mn">19</span>PTT-ID</span><span class="v">Off &rsaquo;</span></div>
+   <div class="grp">LOCKS</div>
+   <div class="item"><span><span class="mn">24</span>Auto key lock</span><span class="sw"><i></i></span></div>
+   <div class="item"><span>&nbsp;&nbsp;&nbsp;&nbsp;Key lock now</span><span class="v">&rsaquo;</span></div>
+  </div>
+  <div class="bnav">
+   <div><span class="ic">&#128225;</span>Radio</div>
+   <div><span class="ic">&#9776;</span>Channels</div>
+   <div><span class="ic">&#9993;</span>Messages</div>
+   <div class="on"><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Write-through</b>Every change writes to the radio over BLE and reads back before showing &ldquo;Synced&rdquo;. A failed write shows the radio&rsquo;s actual value, never the hoped-for one.</div>
+  <div class="note"><b>Not carried over</b>LED color menus in the family map (standby/RX/TX colors) are omitted: unit 1&rsquo;s display is single-color and the fields are map-only on this hardware. Reset and alarm menus are rev-2 candidates, listed in the spec, not drawn here.</div>
+  <div class="note"><b>App-only settings</b>Phone-side preferences (units, message notifications) live under a separate &ldquo;App&rdquo; group below the fold, visually distinct so radio state and app state never blur.</div>
+ </div>
+</div>
+</body></html>

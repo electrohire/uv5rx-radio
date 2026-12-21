@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-02 Main radio screen</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:14px 16px;overflow:hidden}
+.vfo{border:2px solid #bbb;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#f7f7f7}
+.vfo.active{border:3px solid #111;background:#fff}
+.vfo .tag{font-size:11px;font-weight:700;letter-spacing:1px}
+.vfo .freq{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.vfo .meta{font-size:12px;color:#555;display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;border:1px solid #555;border-radius:9px;padding:0 7px;font-size:11px;background:#eee}
+.badge.solid{background:#333;color:#fff;border-color:#333}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.seg{display:flex;border:2px solid #333;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg div{flex:1;text-align:center;padding:9px 0;font-size:13px;background:#fff}
+.seg div.on{background:#333;color:#fff;font-weight:700}
+.ctl{border:1px solid #999;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.ctl .lab{font-size:11px;color:#555;letter-spacing:.5px}
+.ctl .val{font-size:16px;font-weight:700}
+input[type=range]{width:100%}
+.meter{height:10px;border:1px solid #666;border-radius:5px;overflow:hidden;background:#eee}
+.meter i{display:block;height:100%;background:#555;width:62%}
+.ptt{margin-top:4px;border:3px solid #111;border-radius:14px;background:#e2e2e2;text-align:center;padding:20px 0;font-size:19px;font-weight:700;letter-spacing:1px}
+.ptt small{display:block;font-size:11px;font-weight:400;letter-spacing:0;color:#555;margin-top:3px}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+</style></head><body>
+<h1>WF-APP-02 &mdash; Main radio screen</h1>
+<div class="sub">UV-5RX Companion (Android) &middot; Dual VFO, mirrors the radio face &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note"><b>VFO A / VFO B blocks</b>Each mirrors one VFO record (frequency digits stored in 10 Hz units; shown to 10 Hz). Tap a block to make it active, or tap again to open WF-APP-03 keypad.</div>
+  <div class="note"><b>Active highlight</b>The heavy border is the app rendering of the active-VFO flag (config byte 0x0E4A bit 7: set = B active). Exactly one VFO is active, as on the radio.</div>
+  <div class="note"><b>TXP is per-VFO</b>There is no global TX power byte on this radio (proven 2026-12-20): TXP lives in the VFO state byte. The toggle therefore edits the active VFO only, and the inactive VFO shows its own stored level.</div>
+ </div>
+ <div class="phone">
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#128225;</span><span>UV-5RX</span><span class="sub2">&#128267; 87% &middot; BLE &#9679; Strong</span></div>
+  <div class="body">
+   <div class="vfo active">
+     <div class="row" style="align-items:baseline"><span class="tag">VFO A &middot; ACTIVE</span><span style="text-align:right" class="badge solid">RX &#9654; S7</span></div>
+     <div class="freq">146.5200</div>
+     <div class="meta"><span>MHz</span><span>Simplex</span><span>No tone</span><span>Wide</span><span>TXP HIGH</span></div>
+   </div>
+   <div class="vfo">
+     <div class="row" style="align-items:baseline"><span class="tag">VFO B</span><span style="text-align:right" class="badge">Standby</span></div>
+     <div class="freq">440.0000</div>
+     <div class="meta"><span>MHz</span><span>Simplex</span><span>CTCSS 88.5</span><span>Wide</span><span>TXP LOW</span></div>
+   </div>
+   <div class="seg"><div class="on">VFO mode</div><div>Channel mode</div></div>
+   <div class="row">
+     <div class="ctl"><div class="lab">SQUELCH (SQL) &middot; MENU 0</div><div class="val">3 / 9</div><input type="range" min="0" max="9" value="3"></div>
+     <div class="ctl"><div class="lab">TX POWER (ACTIVE VFO)</div><div class="val">HIGH</div><div class="seg" style="margin:6px 0 0"><div>LOW</div><div class="on">HIGH</div></div></div>
+   </div>
+   <div class="ctl"><div class="lab">RECEIVED SIGNAL &middot; FD6818B RSSI</div><div class="meter" style="margin-top:6px"><i></i></div><div style="font-size:12px;color:#555;margin-top:4px">&minus;89 dBm &middot; squelch open on VFO A</div></div>
+   <div class="ptt">HOLD TO TALK<small>Phone PTT keys the radio over BLE &middot; hardware PTT on the radio always wins</small></div>
+  </div>
+  <div class="bnav">
+   <div class="on"><span class="ic">&#128225;</span>Radio</div>
+   <div><span class="ic">&#9776;</span>Channels</div>
+   <div><span class="ic">&#9993;</span>Messages</div>
+   <div><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Mode toggle</b>VFO / Channel mirrors the radio work-mode field. Channel mode replaces the VFO blocks with the current memory channel (WF-APP-04 selects it).</div>
+  <div class="note"><b>SQL slider</b>Menu 0, values 0&ndash;9, stored directly at config byte 0x0E20 (proven). Changes write through to the radio immediately over BLE.</div>
+  <div class="note"><b>PTT button</b>Hold-to-talk from the phone is a rev-1 addition the stock radio never had. Annotation for owner: confirm phone PTT is wanted, given TOT (menu 9) still applies and the radio&rsquo;s own PTT overrides.</div>
+  <div class="note"><b>Live state</b>RSSI, squelch state, battery and TX/RX indicators stream over BLE notifications; the screen never polls.</div>
+ </div>
+</div>
+</body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WF-APP-04 Channel list</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:28px;background:#c9c9c9;font-family:Roboto,Arial,sans-serif;color:#222}
+h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:16px}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.notes{width:235px;font-size:12px;line-height:1.45}
+.note{background:#f4f4f4;border:1px solid #8a8a8a;border-left:5px solid #555;padding:7px 9px;margin-bottom:10px}
+.note b{display:block;margin-bottom:2px}
+.phone{width:375px;height:740px;background:#fff;border:3px solid #1c1c1c;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 16px;font-size:11px;background:#e8e8e8;border-bottom:1px solid #bbb}
+.abar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#333;color:#fff;font-size:16px}
+.abar .sub2{margin-left:auto;font-size:11px;color:#ccc}
+.body{flex:1;padding:12px 14px;overflow:hidden}
+.search{border:2px solid #888;border-radius:8px;padding:9px 12px;font-size:14px;color:#777;margin-bottom:10px}
+.ch{display:flex;gap:10px;border:1px solid #999;border-radius:8px;padding:9px 11px;margin-bottom:8px;align-items:center}
+.ch.cur{border:3px solid #111;background:#f7f7f7}
+.ch .num{font-weight:700;font-size:15px;width:52px}
+.ch .main{flex:1}
+.ch .nm{font-weight:700;font-size:14px}
+.ch .fr{font-size:12px;color:#444;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;border:1px solid #555;border-radius:8px;padding:0 6px;font-size:10px;background:#eee;margin-right:3px}
+.badge.solid{background:#333;color:#fff;border-color:#333}
+.empty{border:1px dashed #aaa;border-radius:8px;padding:9px 11px;margin-bottom:8px;color:#999;font-size:13px;display:flex;justify-content:space-between}
+.fab{position:relative;float:right;width:52px;height:52px;border-radius:50%;background:#333;color:#fff;font-size:26px;text-align:center;line-height:50px;margin-top:2px}
+.bnav{display:flex;border-top:2px solid #bbb;background:#f0f0f0}
+.bnav div{flex:1;text-align:center;padding:9px 0 11px;font-size:10px;color:#777}
+.bnav div.on{color:#111;border-top:3px solid #111;margin-top:-2px;font-weight:700}
+.bnav .ic{font-size:17px;display:block}
+</style></head><body>
+<h1>WF-APP-04 &mdash; Channel list</h1>
+<div class="sub">128 memory slots, radio numbering &middot; Sample rows include unit 1&rsquo;s real factory records &middot; Wireframe, greyscale</div>
+<div class="wrap">
+ <div class="notes">
+  <div class="note"><b>Numbering</b>Display numbers are the radio&rsquo;s own: CH-001 is memory slot index 1 (proven 2026-12-20). Slot 0 exists on the radio but has no display number; the app lists it as &ldquo;S0&rdquo; in an advanced view, not here.</div>
+  <div class="note"><b>Row content</b>Number, name (7-char name area; blank shows the frequency instead), RX and TX (TX shown only when different, i.e. repeater split), tone badges, scan-list and power badges.</div>
+  <div class="note"><b>Current channel</b>Heavy border = the channel the radio is on in Channel mode (work-mode / MR channel fields). Tap any row to tune the radio to it; long-press opens WF-APP-05 editor.</div>
+ </div>
+ <div class="phone">
+  <div class="sbar"><span>9:41</span><span>LTE&nbsp;&nbsp;&#9646;&#9646;&#9646;&#9647;&nbsp;&nbsp;&#128267;</span></div>
+  <div class="abar"><span>&#9776;</span><span>Channels</span><span class="sub2">23 of 128 used</span></div>
+  <div class="body">
+   <div class="search">&#128269;&nbsp; Search name or frequency</div>
+   <div class="ch cur"><div class="num">001</div><div class="main"><div class="nm">146.5200</div><div class="fr">RX 146.5200 &middot; TX same</div></div><div><span class="badge solid">SCAN</span><span class="badge">HI</span></div></div>
+   <div class="ch"><div class="num">002</div><div class="main"><div class="nm">452.1250</div><div class="fr">RX 452.1250 &middot; TX same</div></div><div><span class="badge">CT 69.3</span><span class="badge">SCAN</span><span class="badge">HI</span></div></div>
+   <div class="ch"><div class="num">003</div><div class="main"><div class="nm">453.2250</div><div class="fr">RX 453.2250 &middot; TX same</div></div><div><span class="badge">CT 91.5</span><span class="badge">SCAN</span><span class="badge">HI</span></div></div>
+   <div class="ch"><div class="num">007</div><div class="main"><div class="nm">458.7250</div><div class="fr">RX 458.7250 &middot; TX same</div></div><div><span class="badge">DCS 025</span><span class="badge">SCAN</span><span class="badge">HI</span></div></div>
+   <div class="ch"><div class="num">014</div><div class="main"><div class="nm">402.2250</div><div class="fr">RX 402.2250 &middot; TX same</div></div><div><span class="badge">SCAN</span><span class="badge">HI</span></div></div>
+   <div class="ch"><div class="num">020</div><div class="main"><div class="nm">220.5500</div><div class="fr">RX 220.5500 &middot; TX same</div></div><div><span class="badge">SCAN</span><span class="badge">HI</span></div></div>
+   <div class="empty"><span>021 &middot; Empty</span><span>tap + to program</span></div>
+   <div class="empty"><span>022 &middot; Empty</span><span></span></div>
+   <div class="fab">+</div>
+  </div>
+  <div class="bnav">
+   <div><span class="ic">&#128225;</span>Radio</div>
+   <div class="on"><span class="ic">&#9776;</span>Channels</div>
+   <div><span class="ic">&#9993;</span>Messages</div>
+   <div><span class="ic">&#9881;</span>Settings</div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Factory records</b>Rows 002, 003, 007, 014, 020 are unit 1&rsquo;s actual factory ladder values from the preserved dump, shown so the owner reviews the list against real data, not lorem ipsum.</div>
+  <div class="note"><b>Empty slots</b>A slot is empty when its first byte is 0xFF (the family rule). Deleted channels return to this state; there is no trash or undo in rev 1.</div>
+  <div class="note"><b>Bulk actions</b>Out of scope for rev 1: no import/export, no drag reorder (the radio has no reorder concept; numbers are physical slots).</div>
+ </div>
+</div>
+</body></html>
