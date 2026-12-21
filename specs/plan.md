@@ -281,3 +281,21 @@ protocol tooling is modified.
   board's other loads). Mitigation: FR-005 measures the stock board
   first, and the prototype measures the swap before the carrier is
   designed; K-5 fires early if the numbers cannot work.
+
+## Amendment 1 note (2026-12-21): codec placement superseded
+
+Under the owner's 2026-12-21 12:28 ET ruling (spec Amendment 1,
+FR-043), the source-structure line `components/mpcodec/ # exact
+codec + C99 transport core (imported)` and section D-5's statement
+that the exact codec "lands in `components/mpcodec`" are
+**superseded for the public tree**. The public firmware tree
+carries `components/codec_if/` (the codec component interface) and
+a null-codec implementation; the C99 transport core stays public
+(it is transport, not the codec). The proprietary codec component
+is supplied only to the owner's build, from the private MPCodec
+repo, by build-time overlay (task T-40). D-5's stack description
+otherwise stands, read with "exact codec" meaning "the codec
+component behind the interface, present only in owner builds".
+Rev-1 scope (stock parity, BLE coupling, Android app) is specced
+at FR-040 to FR-042 and tasked at T-38/T-39/T-42; the Android app
+lives at `apps/android/` in the public repo.

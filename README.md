@@ -1,11 +1,14 @@
 # UV-5RX MPCodec Radio
 
-An open reverse-engineering and firmware project that turns a $19.99
-Baofeng UV-5RX handheld into a phone-free, low-energy MPCodec radio.
-MPCodec is a semantic voice codec: sender and receiver share a model of
-what can be said, so only the small residual that picks out the actual
-message crosses the air. This project gives that codec a real radio
-body. The stock microcontroller is one-time-programmable and can never
+An open reverse-engineering and firmware project that rebuilds a
+$19.99 Baofeng UV-5RX handheld around a new controller: first as a
+full stock-parity radio with BLE and a phone app (revision 1, fully
+open), and, in its owner's private builds, as a low-energy MPCodec
+radio. MPCodec is a semantic voice codec: sender and receiver share
+a model of what can be said, so only the small residual that picks
+out the actual message crosses the air. This project gives that
+codec a real radio body, and gives everyone else the complete
+radio without it. The stock microcontroller is one-time-programmable and can never
 be reflashed, so the build replaces it with an ESP32-S3 that drives the
 radio's own FD6818B RF transceiver (register-compatible with the Beken
 BK4829) directly, uses the chip's hardware FSK packet modem as the
@@ -14,6 +17,25 @@ physical layer, and is designed around one governing number: the
 lowest energy per intelligible message we can measure. Firmware
 updates are over-the-air, including BLE OTA with signed images and
 automatic rollback.
+
+## What is open source here, and what is not
+
+This repository is a public open-source project (Apache 2.0), and
+the system it describes is complete without anything proprietary:
+
+- **Open (this repo):** the reverse engineering, the teardown
+  breakdown and mod guide, the replacement-controller firmware, the
+  BLE coupling protocol, and the Android app. **Revision 1** of the
+  firmware reproduces the stock radio's full feature set on the new
+  controller, adds BLE coupling and the phone app, and includes a
+  documented plain data mode over the FSK modem.
+- **Not open (not in this repo): MPCodec itself.** The MPCodec
+  codec is proprietary and lives in its owner's private repository.
+  The firmware treats it as an optional component behind a defined
+  interface: the public build links a null-codec stub and loses no
+  non-codec feature; the owner's own build process adds the codec
+  component privately. Others build and use the full system without
+  the codec. See FR-043 in [`specs/spec.md`](specs/spec.md).
 
 ## Status: what is proven, and what is next
 
@@ -48,8 +70,11 @@ document in hand):
 conversation (boot, tuning, squelch, transmit), confirmation of the
 chip ID readback on this unit (register 0x00, expected 0x4829), the
 stock MCU pinout trace, and the full signal census. Then a
-flying-wire ESP32-S3 prototype, the modem and OTA work, the codec
-gate run, and finally a carrier board. The full specification is in
+flying-wire ESP32-S3 prototype, the modem and OTA work, and
+**revision 1: full stock feature parity plus BLE coupling and the
+Android app** (spec Amendment 1, 2026-12-21). The MPCodec gate run
+follows on the owner's private build only, and a carrier board
+closes the program. The full specification is in
 [`specs/`](specs/), and the complete dated project record is
 [`docs/journey-log.md`](docs/journey-log.md).
 
@@ -57,7 +82,8 @@ gate run, and finally a carrier board. The full specification is in
 
 | Path | Contents |
 |---|---|
-| `docs/` | The journey log, the teardown and reverse-engineering plans, the firmware-candidate dossier, and the FD6818B research and connection guide. |
+| `docs/` | The journey log, the teardown and reverse-engineering plans, the firmware-candidate dossier, the FD6818B research and connection guide, and the modification guide ([`docs/mod-guide.md`](docs/mod-guide.md), in progress). |
+| `apps/` | The Android companion app (lands with revision 1, after its wireframes are approved by frame name). |
 | `docs/teardown/` | Unit 1 evidence records: the decoded configuration map, the unknowns census, the controlled-diff session record, the address-probe record, and the teardown record, with board photographs in `photos/`. |
 | `specs/` | The spec-kit + AEE package: `spec.md` (requirements), `plan.md`, `tasks.md` (37 tasks in 7 phases), and `claims.md` (the claims register; every material claim carries a falsifier and a named test case). |
 | `tools/` | The protocol tools used to read the radio. **They are read-only against the radio by construction** (see below). |
@@ -85,9 +111,15 @@ the records cite their SHA-256 hashes instead.
    modem test.
 5. **OTA implementation and tests** — A/B partitions, signed images,
    BLE OTA and Wi-Fi OTA, forced-failure rollback battery.
-6. **Codec integration and the gate** — MPCodec over the modem, the
-   frozen-corpus gate run on real silicon, the 72-hour standby run.
-7. **Carrier** — a designed board in the stock MCU footprint.
+6. **Revision 1: stock parity + BLE + app** — every stock feature
+   working on the new controller (parity matrix against a stock
+   unit), the BLE coupling protocol, and the Android app.
+7. **Codec integration and the gate (owner's build only)** — the
+   proprietary MPCodec component added by the owner's private build
+   process; the frozen-corpus gate run on real silicon; the 72-hour
+   standby run. The public build ships the same system with the
+   plain data mode and no codec.
+8. **Carrier** — a designed board in the stock MCU footprint.
 
 ## Legal and safety
 

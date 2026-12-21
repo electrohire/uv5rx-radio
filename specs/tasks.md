@@ -249,3 +249,63 @@ T-02 gates Phase 3. T-15 gates T-35. T-19 gates T-20..T-24.
 T-24 gates T-31; T-30 and T-31 gate T-32. T-25 gates T-26..T-29.
 Kill criteria K-2, K-4, K-5, K-6, K-7 can stop the program at any
 phase; a stop is recorded with the last verified measurement.
+
+## Phase 8 - Rev-1 parity, BLE coupling, Android app, codec boundary (Amendment 1, 2026-12-21)
+
+Added under the owner's 2026-12-21 12:28 ET ruling (spec FR-040 to
+FR-046). **T-30 is amended by T-40**: the exact codec is integrated
+only in the owner's private build; the public tree receives the
+codec interface and the null-codec stub. T-30's host-harness work
+still runs, against the owner's build.
+
+- [ ] **T-38 Rev-1 stock parity matrix.** Build the FR-040 feature
+  list into a test matrix; run every row against a stock unit and
+  against the rev-1 build (carrier build after T-36; a prototype
+  pre-pass after T-20 is allowed but does not close the task).
+  Settings rows are checked against the config map's values and
+  encodings; channel rows against the session-proven save/delete
+  semantics.
+  *Acceptance*: every row passes, or stands as a recorded parity
+  exclusion with its evidence and ruling (FR-040). (TC-25)
+- [ ] **T-39 Android app.** FIRST: rendered wireframes for every app
+  surface, claims and test cases registered, **approved by frame
+  name before any app code is written** (standing UI governance;
+  this task does not start its build step without that approval on
+  record). Then build the app in the public repo (`apps/android/`)
+  against the FR-041 protocol: VFO control, channel programming,
+  settings, telemetry, BLE OTA flow.
+  *Acceptance*: the TC-27 session passes end to end with the
+  approved frames matching the shipped surfaces. (FR-042; TC-27)
+- [ ] **T-40 Codec component boundary.** Implement the FR-043 codec
+  interface in the public firmware tree with the null-codec
+  implementation; the public build links the stub and provides the
+  FR-044 plain data mode; the owner's build process (private)
+  supplies the proprietary component from the private MPCodec repo
+  by build-time overlay. Audit tooling: tree scan + artifact
+  symbol/string scan, runnable in one command.
+  *Acceptance*: TC-26 passes: no codec material in the public tree
+  or artifacts, and the non-codec feature checklist is identical
+  between public and owner builds. **This task gates any public
+  release tag.** (FR-043, FR-044; TC-26)
+- [ ] **T-41 Mod guide completion and reproducibility review.**
+  Keep `docs/mod-guide.md` current as photos land (QFP pad
+  close-ups, bus-trace vias, front-board connector, the two
+  unidentified parts, case screw locations); each photo closes its
+  marked placeholder. Run the TC-28 review with a reviewer who has
+  only the repo.
+  *Acceptance*: TC-28 passes, or every failing step is amended and
+  re-reviewed. (FR-045; TC-28)
+- [ ] **T-42 BLE coupling protocol.** Implement the FR-041 GATT
+  service in firmware and write its public specification
+  (`docs/ble-protocol.md`): services, characteristics, state and
+  telemetry model, availability policy and its power cost.
+  *Acceptance*: the document alone is sufficient for the T-39 app
+  build to be written against; the TC-27 session runs over this
+  implementation. (FR-041; TC-27)
+
+## Ordering constraints (Amendment 1 additions)
+
+T-40 gates any public release tag. T-39's build step is gated on
+wireframe approval by frame name. T-38 closes only on the carrier
+build (T-36). T-42 precedes T-39's build step. T-41 runs at every
+phase close (FR-045), not once.

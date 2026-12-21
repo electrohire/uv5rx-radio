@@ -312,3 +312,80 @@ on stated figures, C-07 and C-09; one proven in prototype
 accounting, C-20), 4 REPORTED, 2 INFERRED, 12 OPEN. Every OPEN
 claim names its test case above; every test case names its task
 in tasks.md.
+
+## Amendment 1 additions (2026-12-21): parity, coupling, codec boundary, documentation
+
+Added under the owner's 2026-12-21 12:28 ET ruling (spec Amendment
+1, FR-040 to FR-046). New test cases:
+
+| ID | Test case | Run by |
+|---|---|---|
+| TC-25 | Rev-1 stock parity matrix: every FR-040 feature exercised on a stock unit and on the rev-1 build, behavior compared line by line | T-38 |
+| TC-26 | Public-build codec-boundary audit: public tree scanned for codec material; public firmware artifact scanned for codec symbols/strings; full non-codec feature checklist run on the public (null-codec) build | T-40 |
+| TC-27 | BLE coupling + Android app session: the app drives every FR-040 control surface over BLE; radio state and app readback compared after each action; telemetry agreement checked | T-39, T-42 |
+| TC-28 | Mod-guide reproducibility review: a reviewer with only the repo documents and photos identifies every chip and connection point and follows each disassembly step | T-41 |
+
+**C-24. Rev-1 can reach full stock feature parity on the
+replacement controller.**
+Status: **OPEN** (the feature set is evidence-mapped in FR-040;
+nothing is built yet). Known soft spots, named in advance: FM
+broadcast receive depends on identifying the unidentified MSOP-10
+tuner candidate; the stock face depends on the FR-017 investigation
+(C-13); settings fields the config map labels UNKNOWN are
+uncharacterized.
+Falsifier: any FR-040 feature fails the TC-25 matrix for a
+hardware or interface reason (not merely "not yet implemented") —
+for example the tuner cannot be identified or driven, or a stock
+behavior traces to hardware the replacement does not have.
+Consequence: that feature becomes a recorded parity exclusion
+under FR-040 with its evidence; if the failing feature is core
+(dual VFO, channels, tones, scan), the rev-1 premise is re-ruled
+by the owner before the carrier ships.
+Test case: **TC-25** (T-38).
+
+**C-25. The public build contains no MPCodec code and loses no
+non-codec feature.**
+Status: **OPEN** (the boundary is specified at FR-043; no build
+exists yet).
+Falsifier: the TC-26 audit finds codec source, objects, symbols,
+or assets in the public tree or the public build's artifacts; or
+the non-codec feature checklist differs between the public build
+and the owner's build in anything but the codec modes.
+Consequence: the boundary is redesigned and the audit re-run in
+full before any public release is tagged; a public artifact found
+to contain codec material is withdrawn and the incident recorded
+in the journey log.
+Test case: **TC-26** (T-40).
+
+**C-26. BLE coupling and the Android app can operate the radio's
+full control surface without breaking the standby budget.**
+Status: **OPEN**.
+Falsifier: the TC-27 session finds an FR-040 control the app
+cannot exercise over BLE; or the standby projection with the
+FR-041 default BLE availability policy in force exceeds the
+FR-003 budget when re-measured under TC-22 conditions.
+Consequence: the coupling protocol is extended, or the BLE
+availability policy is re-ruled by the owner with the budget
+consequence stated; rev-1 does not ship claiming both app
+coupling and the 10-day standby until one of them measures true.
+Test cases: **TC-27** (T-39, T-42), supported by **TC-22** (T-33).
+
+**C-27. The published breakdown and mod guide are sufficient for
+an independent builder to reproduce the hardware identification
+and connection steps.**
+Status: **OPEN** (the teardown record and photos exist; the mod
+guide is a skeleton with marked photo placeholders as of
+2026-12-21).
+Falsifier: the TC-28 review finds a step, identification, or
+connection point that cannot be followed from the documents and
+photographs alone. Consequence: the guide is amended and the
+review re-run before the phase closes (FR-045); a step that needs
+a photograph gets one, or is rewritten until it does not.
+Test case: **TC-28** (T-41).
+
+## Claim count (updated by Amendment 1, 2026-12-21)
+
+27 claims (C-01..C-27): the original 23 (5 PROVEN, 4 REPORTED,
+2 INFERRED, 12 OPEN) plus 4 OPEN claims added by Amendment 1
+(C-24..C-27), each with its falsifier and named test case
+(TC-25..TC-28) above.

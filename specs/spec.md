@@ -434,3 +434,238 @@ or unknown-with-fallback.
   owners' radios.
 - The MPCodec wire-format redesign owned by the main MPCodec program;
   this spec consumes the exact codec and wire format as its input.
+
+## Amendment 1 (2026-12-21): public open-source scope, rev-1 stock parity + BLE + Android app, proprietary codec boundary
+
+**Owner ruling, 2026-12-21 12:28 ET.** Four points, recorded verbatim in
+substance:
+
+1. **MPCodec stays proprietary, in its own private repo. Everything
+   else in this project is open source; the project repo
+   (AXIOVEX/uv5rx-mpcodec-radio) is public.**
+2. **Revision 1 of the new firmware works exactly as the stock radio
+   works (full stock feature parity) with BLE + phone app coupling
+   added**, giving our own interface on the phone. The app is an
+   Android app.
+3. **The project is an open design**: same radio, full detailed
+   breakdown and mod instructions, more photos coming, docs kept
+   current.
+4. **MPCodec enters only through the owner's own build process**: the
+   codec is an optional component behind a defined interface. The
+   public build produces the complete system (stock parity + BLE +
+   app, including a plain data mode over the FSK modem) **without**
+   the codec; the owner's private build adds the codec component from
+   its private repo. Others build and use the full system without
+   the codec.
+
+### What this amendment changes, and what it flags
+
+- **Rev-1 is now the stock-parity + BLE + app build** (User Story 4,
+  FR-040 to FR-042). The MPCodec integration of FR-030 to FR-034 and
+  the FR-031 gate remain in force **for the owner's private build**;
+  they are no longer rev-1 deliverables, and the gate is only claimed
+  on a build that contains the codec component.
+- **Superseded placement, flagged not silently rewritten**: task T-30
+  and plan section D-5 (and the plan's source-structure line) placed
+  the exact codec in `components/mpcodec` inside this build. Under
+  this amendment the public tree carries only the codec **interface**
+  and a **null-codec stub** (FR-043); the codec itself is integrated
+  only in the owner's private build. T-30 is amended by T-40.
+- **Priority tension, flagged**: User Story 1 describes a phone-free
+  MPCodec radio as the project's reason to exist, and it remains the
+  program's end goal for the owner's build. The ruling makes rev-1 a
+  phone-coupled stock-parity radio. Both stand; the ruling's
+  sequencing governs rev-1.
+- **Face tension, flagged**: FR-040 parity includes the stock keypad
+  and display behavior. If the FR-017 fallback (own minimal display)
+  is invoked, face parity is impossible by construction and the
+  Android app becomes the primary interface; that outcome is recorded
+  as a parity exclusion under FR-040, not absorbed silently.
+- **BLE availability tension, flagged**: app coupling wants BLE
+  reachable; FR-003's standby budget and the plan's "BLE windowed,
+  off by default" posture want it dark. FR-041 resolves this as a
+  configurable availability policy with the budget measured at the
+  default policy; claim C-26 carries the falsifier.
+
+### User Story 4 - Rev 1: the stock radio, with our controller, BLE, and our app (Priority: P1 for rev 1)
+
+An owner of this radio model follows the public mod guide, fits the
+replacement controller, and flashes the public build. The radio then
+behaves exactly as the stock radio did (every stock feature working,
+standalone, from its own face), and additionally couples over BLE to
+the project's Android app, which presents the full radio interface on
+the phone: both VFOs, channel programming, the full settings set, and
+live telemetry. No part of this requires the MPCodec component.
+
+**Independent Test**: the TC-25 parity matrix run feature by feature
+against a stock unit, and a TC-27 app session driving every control
+surface the matrix covers.
+
+**Acceptance Scenarios**:
+
+1. **Given** a rev-1 build and a stock unit side by side, **When**
+   the TC-25 matrix is run, **Then** every FR-040 feature behaves as
+   the stock unit's does, or is a recorded exclusion with its reason.
+2. **Given** the Android app paired over BLE, **When** the operator
+   changes a VFO frequency, edits a channel, and changes a setting
+   from the phone, **Then** the radio reflects each change and its
+   own face agrees with the app's readback.
+3. **Given** the public build's firmware image, **When** it is
+   audited per TC-26, **Then** it contains no codec code, and its
+   feature set differs from the owner's build in nothing but the
+   codec modes.
+
+### Additional Functional Requirements (Amendment 1)
+
+**Rev-1 stock feature parity**
+
+- **FR-040**: **Rev-1 stock feature parity.** The rev-1 firmware
+  reproduces the stock radio's full feature set on the replacement
+  controller, standalone from the radio's own controls. Each feature
+  below is mapped to its evidence; parity is established by the
+  TC-25 matrix, never asserted. A feature that proves impossible on
+  this hardware is excluded only by a recorded ruling that names it
+  (claim C-24).
+  - **Dual VFO (A/B)** with independent frequency, mode, and
+    per-VFO state; active-VFO selection. Evidence: VFO state records
+    at 0x0F00-0x0F3F; active-VFO flag 0x0E4A bit 7 PROVEN
+    (2026-12-20 session step 7); per-VFO TX-power flag PROVEN for
+    VFO B (0x0F3F bit 7, set = LOW).
+  - **Frequency mode and channel mode** per VFO. Evidence: workmode
+    field 0x0E4C and per-VFO display-mode fields mdfa/mdfb at
+    0x0E35/0x0E36 (config map, MAP-ONLY).
+  - **128 channel slots** (0x0000-0x07FF, 128 x 16 bytes, config map
+    PROVEN as a layout) with per-channel RX/TX frequency, CTCSS/DTCS
+    per direction, TX power, wide/narrow, scan-list membership,
+    busy-channel lockout, and PTT-ID selection (channel record byte
+    fields per the config map). Channel save/delete semantics match
+    the observed stock behavior (2026-12-20 session step 8),
+    including the occupied-slot partial-update behavior, unless a
+    deviation is recorded as an intentional fix.
+  - **The full stock settings set**, one entry per stock menu/CPS
+    field in the config map's settings table (0x0E20-0x0E4D): SQL
+    (menu 0, PROVEN), tuning step, SAVE (menu 3, PROVEN), VOX
+    (menu 4), ABR (menu 6, PROVEN), TDR, BEEP (menu 8, PROVEN), TOT
+    (menu 9, PROVEN, encoding (raw+1) x 15 s), voice prompt language,
+    DTMF side-tone mode, scan-resume mode, PTT-ID and its delay,
+    per-VFO display mode, busy-channel lockout, key auto-lock and
+    key lock, shift direction, standby/RX/TX LED colors, alarm mode,
+    dual-watch offset (TDR-AB), squelch-tail elimination, repeater
+    tail tone and delay, power-on message (the stored "WELCOME"
+    field and ponmsg), and roger beep (TX and RX). Fields the config
+    map labels UNKNOWN are characterized during the census or the
+    corresponding stock behavior is recorded as not reproduced, by
+    name.
+  - **CTCSS and CDCSS (DTCS)**, encode and decode, per channel and
+    per VFO. Evidence: tone fields throughout the config map
+    (CTCSS in 0.1 Hz units, DTCS code index) and the FD6818B
+    CTCSS/CDCSS registers 0x51/0x52 (FD6818B research).
+  - **DTMF**: keypad DTMF transmit, DTMF decode on receive, PTT-ID
+    and ANI using the stock code tables. Evidence: DTMF/ANI timing
+    block at 0x0CAA-0x0CB9 and the PTT-ID code tables parsed at
+    0x0B08/0x0C80 (config map); FD6818B DTMF registers (research:
+    decode at 0x24/0x0B).
+  - **Scan**: channel scan honoring the per-channel scan-list flag,
+    with the stock scan-resume modes. Evidence: scan flag in the
+    channel record; screv field 0x0E32; scan behavior is also a
+    capture-matrix item (T-08).
+  - **VOX**: voice-operated transmit at the stock sensitivity steps.
+    Evidence: vox field 0x0E24 (config map, MAP-ONLY).
+  - **Two transmit power levels, HIGH and LOW only.** Evidence: the
+    unit is the 2-power variant (owner-reported 2026-12-18; TXP
+    behavior PROVEN 2026-12-20).
+  - **Band coverage as the hardware and stock limits define it**:
+    stored limits 136-174 / 200-260 / 400-520 MHz (config map),
+    operated lawfully per FR-032.
+  - **FM broadcast receive: CONDITIONAL.** The stock unit exposes an
+    FM-radio function (the fmradio flag in the 0x0E4A field split,
+    config map), and the teardown found an unidentified MSOP-10
+    package beside the MCU that is an FM-tuner candidate
+    (RDA5807M class) but is **not identified**. If the census
+    identifies and characterizes the tuner, FM broadcast receive is
+    in parity scope; if it does not, FM broadcast is a recorded
+    parity exclusion under this requirement, decided by evidence,
+    not by silence.
+
+**BLE coupling and the Android app**
+
+- **FR-041**: **BLE coupling protocol.** The firmware exposes a
+  documented BLE GATT control and telemetry service covering the
+  full FR-040 control surface: VFO state and tuning, channel read
+  and write, the settings set, scan control, live telemetry (RSSI,
+  squelch state, battery voltage, TX state), and firmware version
+  and update state (the FR-021 BLE OTA path shares the radio). The
+  protocol is specified in the public repo (`docs/ble-protocol.md`,
+  task T-42) so third parties can write their own clients. BLE
+  availability follows a configurable policy (default: windowed,
+  consistent with the plan's power posture); the FR-003 standby
+  budget is measured with the default policy in force (claim C-26).
+- **FR-042**: **Android app (rev-1 deliverable).** A native Android
+  app in the public repo presents the radio's full interface on the
+  phone over FR-041: both VFOs, channel programming, settings,
+  telemetry, and the BLE OTA flow. **Wireframe gate**: the app is
+  built only after its wireframes are approved by frame name, per
+  the project's standing UI governance (rendered frames, claims and
+  test cases registered, approval by name before building). The app
+  is a control surface, never a requirement for standalone radio
+  operation: with no phone present the radio remains fully usable
+  from its own face (subject to the FR-017 flag above).
+
+**Codec component boundary (the proprietary line)**
+
+- **FR-043**: **Codec component boundary.** MPCodec is proprietary
+  and lives only in the owner's private MPCodec repository. The
+  public repo defines the codec **component interface** (a
+  message-codec interface in the firmware tree: capability query,
+  encode message to wire frames, decode wire frames to message,
+  state/reset) and ships a **null-codec implementation** of that
+  interface. Rules:
+  (a) The public build links the null codec and is **feature
+  complete for every non-codec function** in this spec.
+  (b) The owner's build adds the proprietary component from the
+  private repo at build time (component path/overlay supplied by
+  the owner's build process); **no codec source, object, symbol,
+  or asset enters the public tree or the public build's artifacts**.
+  (c) FR-030 to FR-034 and the FR-031 gate apply only to builds
+  containing the proprietary component, i.e. the owner's builds.
+  (d) The boundary is verified, not trusted: TC-26 audits the
+  public tree and the public build's artifacts, and claim C-25
+  carries the falsifier.
+- **FR-044**: **Plain data mode (public build).** Independent of
+  the codec, the public build provides a documented plain data mode
+  over the FR-030 PHY: the compressed-text transport (the FR-031
+  baseline mode) carrying operator messages end to end. The public
+  system is therefore a complete, usable data radio with no
+  proprietary component, and the compressed-text baseline the gate
+  measures against exists in both builds.
+
+**Open-design documentation obligations**
+
+- **FR-045**: **Living documentation.** The repo's documents are a
+  maintained deliverable, not a by-product: the teardown breakdown
+  (`docs/teardown/`), the modification guide (`docs/mod-guide.md`),
+  the FD6818B connection guide, the BLE protocol document, and the
+  journey log are updated at every phase close, with photographs
+  added as they are taken. Every hardware claim in the docs carries
+  the project's evidence labels (proven / reported / inferred /
+  not identified). A phase does not close while its documentation
+  updates are outstanding (claim C-27).
+- **FR-046**: **Public tree hygiene.** The public repo contains no
+  proprietary code, no credentials, and no raw per-unit calibration
+  images (records cite hashes, per standing practice). Anything
+  that cannot be public does not enter the tree, including in
+  history.
+
+### Additional Success Criteria (Amendment 1)
+
+- **SC-006**: The TC-25 parity matrix passes: every FR-040 feature
+  behaves as the stock unit's does, or stands as a recorded
+  exclusion with its evidence and ruling.
+- **SC-007**: The TC-26 audit verifies the public build is
+  codec-free and feature-complete without the codec (claim C-25).
+- **SC-008**: A TC-27 session demonstrates the Android app driving
+  the full FR-040 control surface over BLE, with the radio's own
+  state agreeing with the app's readback throughout.
+- **SC-009**: The mod guide passes the TC-28 reproducibility
+  review: every identification and connection step in it can be
+  followed from the documents and photographs alone.
