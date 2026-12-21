@@ -15,7 +15,7 @@ Per the project specification (`../specs/spec.md`), the firmware is:
 - **Framework:** ESP-IDF.
 - **Radio services:** tuning, receive, dummy-load-verified transmit,
   and the FD6818B hardware FSK packet modem (registers 0x58-0x5F) as
-  the physical layer for MPCodec semantic messages, in the plaintext,
+  the physical layer for codec semantic messages, in the plaintext,
   station-identified amateur-band profile defined by the spec.
 - **Power:** rendezvous operation against the spec's standby budget
   (10 days on the 13.32 Wh pack; see FR-003 in the spec).
@@ -29,6 +29,6 @@ first (Phase 3), transmit and modem next (Phase 4), OTA with its
 fault battery (Phase 5), codec integration and the gate run
 (Phase 6), and a designed carrier board last (Phase 7).
 
-The MPCodec codec core itself is a separate program and is not part
+The codec core itself is a separate program and is not part
 of this repository; this firmware will consume it as a component
 when the integration phase arrives.

@@ -34,7 +34,7 @@ h1{font-size:17px;margin:0 0 4px} .sub{font-size:12px;color:#444;margin-bottom:1
 <div class="sub">Plain text over the FD6818B FSK modem &middot; This screen ships in the open-source build &middot; Wireframe, greyscale</div>
 <div class="wrap">
  <div class="notes">
-  <div class="note"><b>What this is</b>The public build&rsquo;s messaging: ordinary text carried as FSK packets by the radio&rsquo;s own modem (registers 0x58&ndash;0x5F, hardware CRC, 1.2K/2.4K). No semantic codec, no compression claims &mdash; this is the complete messaging experience without MPCodec.</div>
+  <div class="note"><b>What this is</b>The public build&rsquo;s messaging: ordinary text carried as FSK packets by the radio&rsquo;s own modem (registers 0x58&ndash;0x5F, hardware CRC, 1.2K/2.4K). No semantic codec, no compression claims &mdash; this is the complete messaging experience without the codec.</div>
   <div class="note"><b>Energy readout</b>Each sent message shows its measured transmit energy (joules priced from TX time &times; PA draw). This is the baseline the private build&rsquo;s numbers are compared against.</div>
   <div class="note"><b>Delivery states</b>Sent (ACK received), Queued (radio in store-and-forward, peer not yet heard), Failed (no ACK after retries). States come from the radio, not the phone.</div>
  </div>

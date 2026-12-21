@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Baofeng UV-5RX internal-firmware MPCodec teardown plan
+# Baofeng UV-5RX internal-firmware teardown plan
 
 Date: 2026-12-16
 
@@ -11,9 +11,9 @@ Status: exploratory spike, throwaway until the actual board is identified. Nothi
 
 ## The question
 
-Can the Micro Center Baofeng UV-5RX, SKU 957126, shown at $19.99, become a phone-free MPCodec radio by replacing or extending its internal firmware, and can that firmware make it remarkable in energy per intelligible message rather than merely adding text messaging to a cheap handheld?
+Can the Micro Center Baofeng UV-5RX, SKU 957126, shown at $19.99, become a phone-free codec radio by replacing or extending its internal firmware, and can that firmware make it remarkable in energy per intelligible message rather than merely adding text messaging to a cheap handheld?
 
-Recommended route (recommended): identify one exact unit first, prove code execution and recovery, then build in this order: internal data packets, tiny shared-state MPCodec text, energy-aware transport and rendezvous, audio tap only if needed, and limited speech last. Do not start with speech recognition.
+Recommended route (recommended): identify one exact unit first, prove code execution and recovery, then build in this order: internal data packets, tiny shared-state codec text, energy-aware transport and rendezvous, audio tap only if needed, and limited speech last. Do not start with speech recognition.
 
 Timebox: 2 weekends for identification and code-execution proof, 4 more weekends for packets and tiny text, then a stop-or-continue ruling before audio work. Calendar time can stretch; bench effort is the box.
 
@@ -72,7 +72,7 @@ FD6818 appears highly BK4819-register-similar in sibling work. FD6818B is BK4829
 
 ### If AT1846S class
 
-This is the hard branch. The datasheet lists CTCSS, DCS, DTMF, single and dual tones, VOX, squelch, RSSI, and analog voice pins. No packet modem, FIFO, sync engine, or CRC engine was found. Internal data would need MCU audio synthesis and sampling, filtering, deviation calibration, and probably board changes. DTMF is signaling, not a useful MPCodec modem.
+This is the hard branch. The datasheet lists CTCSS, DCS, DTMF, single and dual tones, VOX, squelch, RSSI, and analog voice pins. No packet modem, FIFO, sync engine, or CRC engine was found. Internal data would need MCU audio synthesis and sampling, filtering, deviation calibration, and probably board changes. DTMF is signaling, not a useful codec modem.
 
 Sources:
 - https://file.elecfans.com/web1/M00/E4/B5/pIYBAGBIcWGAfo0qAAf9v-_4Cfg792.pdf
@@ -110,7 +110,7 @@ The documented UV-5RM sibling has a 120 MHz Cortex-M4 class MCU, 64 KiB flash, 1
 
 ### Candidate novel combination
 
-Candidate only, pending patent, literature, and code search against a written MPCodec specification:
+Candidate only, pending patent, literature, and code search against a written codec specification:
 
 A phone-free internal-firmware handheld where both radios maintain an evolving, explicitly synchronized shared state, including conversation history, speakers, dictionary, and predictor version; detect and repair divergence; transmit only semantic and prosodic residuals; price every bit in joules; and let one optimizer choose codec rate, FEC, transmit power, band, batching, rendezvous, relay, and fountain-symbol count for the measured link and remaining battery.
 
@@ -149,15 +149,15 @@ Assumptions beside the numbers: 7.4 V, high-power current 1.4 A, therefore 10.36
 | Traffic | Airtime at 1200 baud | TX energy |
 |---|---:|---:|
 | Analog, 10 seconds | 10.0 seconds | 104 joules |
-| MPCodec device record, 208 bit/s, 10 seconds | 4.8 seconds | 50 joules |
-| MPCodec host construction, 18.8 bit/s, 10 seconds | 0.9 seconds | 9 joules |
+| The Axiovex codec device record, 208 bit/s, 10 seconds | 4.8 seconds | 50 joules |
+| The Axiovex codec host construction, 18.8 bit/s, 10 seconds | 0.9 seconds | 9 joules |
 | Analog, 60 seconds | 60.0 seconds | 622 joules |
-| MPCodec device record, 208 bit/s, 60 seconds | 26.5 seconds | 275 joules |
-| MPCodec host construction, 18.8 bit/s, 60 seconds | 2.9 seconds | 30 joules |
+| The Axiovex codec device record, 208 bit/s, 60 seconds | 26.5 seconds | 275 joules |
+| The Axiovex codec host construction, 18.8 bit/s, 60 seconds | 2.9 seconds | 30 joules |
 
 The 208 bit/s figure is the recorded on-air device class. The 18.8 bit/s figure is a host construction, not on air and not internal-radio proof. At 2400 baud, if validated, the 60-second estimates fall to about 140 joules and 17 joules. If adaptive power can run a strong link at an illustrative 0.5 A, multiply high-power energy by about 0.36. That current is an assumption to measure, not a radio specification.
 
-Lesson: at 208 bit/s, MPCodec saves roughly 2 times transmit energy after heavy FEC. At 18.8 bit/s, batching matters more than codec bits because preamble and turnaround dominate short messages. The optimizer should therefore batch routine traffic and avoid per-chunk acknowledgements.
+Lesson: at 208 bit/s, the Axiovex codec saves roughly 2 times transmit energy after heavy FEC. At 18.8 bit/s, batching matters more than codec bits because preamble and turnaround dominate short messages. The optimizer should therefore batch routine traffic and avoid per-chunk acknowledgements.
 
 ### Standby estimates
 
@@ -191,7 +191,7 @@ A Nordic PPK2 is useful on a 3.3 V rail, but its 0.8-5.0 V and 1 A limits make i
 
 ## Memory and compute reality
 
-Recorded MPCodec scale: T-Deck application about 2.8 MB, on-air device rate about 208 bit/s, host construction about 18.8 bit/s and later host work about 15.5 bit/s, neither host figure on air. A 64 KiB flash and 16 KiB SRAM sibling cannot run that application, its recognizer, or its full synthesis stack.
+Recorded codec scale: T-Deck application about 2.8 MB, on-air device rate about 208 bit/s, host construction about 18.8 bit/s and later host work about 15.5 bit/s, neither host figure on air. A 64 KiB flash and 16 KiB SRAM sibling cannot run that application, its recognizer, or its full synthesis stack.
 
 Tiny internal target, to be resized after identification:
 
@@ -274,7 +274,7 @@ Short fixed frames, sync, CRC, sequence, ACK, retry, station identification, and
 
 Acceptance: 1,000 frames each way with packet error rate, airtime, current, and joules per delivered byte reported.
 
-### Phase 4, tiny MPCodec text
+### Phase 4, tiny codec text
 
 Shared dictionary, predictor, divergence hash, repair, FEC, batching, fountain symbols, store and forward.
 
@@ -311,7 +311,7 @@ Sources:
 Rules for the build:
 
 - Licensed control operators, station identification, local coordination, minimum necessary power and bandwidth.
-- Plaintext, publicly documented amateur mode. The current MPCodec AES-CCM encrypted envelope does not go on amateur bands.
+- Plaintext, publicly documented amateur mode. The codec's current AES-CCM encrypted envelope does not go on amateur bands.
 - Firmware transmit locks to authorized amateur segments for the operator and region. No cellular, public-safety, GMRS, FRS, airband, or other out-of-band transmit work.
 - Dummy-load or cabled attenuated bench first. No antenna transmit until frequency, spectrum, spurious, and power are checked.
 - Battery work with eye protection, no puncture, no unprotected charging, and a current-limited supply for board work.
@@ -333,7 +333,7 @@ For each unit: serial or local ID, label and firmware photographs, CHIRP image h
 
 ## Bottom line
 
-The FCC and CHIRP evidence does not identify the chips. That is the first gate, not a detail. If the board is BK4819 or FD6818 class with a programmable MCU, internal MPCodec text, energy-aware transport, and week-class standby are credible hobby targets. General internal speech recognition is not credible on stock silicon until the actual MCU and memory prove otherwise.
+The FCC and CHIRP evidence does not identify the chips. That is the first gate, not a detail. If the board is BK4819 or FD6818 class with a programmable MCU, internal codec text, energy-aware transport, and week-class standby are credible hobby targets. General internal speech recognition is not credible on stock silicon until the actual MCU and memory prove otherwise.
 
 ## Round 2, 2026-12-16 evening: everything that does not need the unit
 
@@ -362,7 +362,7 @@ The decision tree covers AT32F421 or SYN2A, DP32G030, PY32, GD32 and KD32 rebran
 
 ### Hardware-agnostic core, built and tested
 
-Portable C99, no malloc, no floating point, plaintext only: framing with station ID and CRC-16, Hamming(12,8) FEC, shared-state seam with divergence detection and repair, cumulative ACK plus selective retransmit bitmap, integer-millijoule energy optimizer, rendezvous drift math, store-and-forward queue, single XOR parity fragments labelled not a fountain. Real MPCodec predictor internals were not invented; the seam is marked.
+Portable C99, no malloc, no floating point, plaintext only: framing with station ID and CRC-16, Hamming(12,8) FEC, shared-state seam with divergence detection and repair, cumulative ACK plus selective retransmit bitmap, integer-millijoule energy optimizer, rendezvous drift math, store-and-forward queue, single XOR parity fragments labelled not a fountain. Real codec predictor internals were not invented; the seam is marked.
 
 Actual test result: 77 checks, 0 failures, clean under address and undefined-behavior sanitizers. Host x86-64 -Os object 8,670 bytes; no ARM compiler present, so no Cortex-M4 size is claimed. Named SRAM structs 1,500 bytes plus buffers.
 
@@ -372,7 +372,7 @@ Compressed-text smoke result, honest: the tiny core wins only conversational mes
 
 Answer to the owner's question: no measurable value as-is on this device. Conditional value only if host-class rates run in the radio and pass a compressed-text gate. The certain value is sleep and rendezvous, not codec bits.
 
-Arithmetic: plain speech text about 103 bit/s at 150 words per minute, zlib about 60, zlib plus shared dictionary about 46. Recorded device MPCodec 208 bit/s is about 2 times plain text. Host 18.8 and 15.5 bit/s are not on air. Strong-link 60-second message, all overhead charged: analog 622 joules, zlib text 54, MPCodec at 208 about 176, MPCodec at 18.8 about 22 if real in the radio. Standby dwarfs codec savings: the whole zlib-to-18.8 saving on a medium message is about 1 minute of stock standby. Without general ASR on stock silicon, input is keypad or canned, so the codec competes with compressed text, not voice.
+Arithmetic: plain speech text about 103 bit/s at 150 words per minute, zlib about 60, zlib plus shared dictionary about 46. The recorded device codec rate, 208 bit/s, is about 2 times plain text. Host 18.8 and 15.5 bit/s are not on air. Strong-link 60-second message, all overhead charged: analog 622 joules, zlib text 54, the Axiovex codec at 208 about 176, the Axiovex codec at 18.8 about 22 if real in the radio. Standby dwarfs codec savings: the whole zlib-to-18.8 saving on a medium message is about 1 minute of stock standby. Without general ASR on stock silicon, input is keypad or canned, so the codec competes with compressed text, not voice.
 
 Meaningful regimes: weak or fringe links with savings spent on FEC, shared channel, mesh and store-and-forward, emergency only combined with sleep and templates, power-capped and high-volume routine traffic. Not meaningful: normal local voice, short free-form messages, anything at 208 bit/s, anything importing host rates.
 

@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Tasks: UV-5RX MPCodec Radio (own-controller build)
+# Tasks: UV-5RX Radio (own-controller build)
 
 Spec: [spec.md](./spec.md) | Plan: [plan.md](./plan.md) | Claims: [claims.md](./claims.md)
 
@@ -201,7 +201,7 @@ Task IDs are cited by the claims register's test cases.
 
 - [ ] **T-30 Exact codec integration.** Phrase copy, continuations,
   and domain packs integrated into the exact codec in
-  `components/mpcodec`; host gate harness re-run on the integrated
+  `components/codec`; host gate harness re-run on the integrated
   build.
   *Acceptance*: host results filed; no on-air claim is made from
   host numbers. (FR-034; TC-19)
@@ -294,7 +294,7 @@ still runs, against the owner's build.
   interface in the public firmware tree with the null-codec
   implementation; the public build links the stub and provides the
   FR-044 plain data mode; the owner's build process (private)
-  supplies the proprietary component from the private MPCodec repo
+  supplies the proprietary component from the private codec repo
   by build-time overlay. Audit tooling: tree scan + artifact
   symbol/string scan, runnable in one command.
   *Acceptance*: TC-26 passes: no codec material in the public tree

@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# AEE Claims Register: UV-5RX MPCodec Radio
+# AEE Claims Register: UV-5RX Radio
 
 Spec: [spec.md](./spec.md) | Plan: [plan.md](./plan.md) | Tasks: [tasks.md](./tasks.md)
 
@@ -85,7 +85,7 @@ transmit test (spec edge case; K-7 review).
 Test case: **TC-02** (T-02).
 
 **C-04. The FD6818B contains a complete FSK packet modem (registers
-0x58-0x5F) usable as the MPCodec PHY.**
+0x58-0x5F) usable as the codec PHY.**
 Status: **REPORTED** (FD6818B register definition and BK4829 datasheet:
 preamble/sync, hardware CRC, TX/RX FIFOs, FSK 1.2K/2.4K and FFSK modes).
 Falsifier: on unit 1, modem-mode frames cannot be exchanged at 1200
@@ -258,12 +258,12 @@ C-20's wire savings) closes the gap on this hardware. It may not.
 Falsifier: the T-32 gate run's published numbers exceed either
 threshold or any message fails exact recovery. Consequence: the
 gate failure is published as the result; the build keeps the
-compressed-text fallback as its primary mode and the MPCodec claim
+compressed-text fallback as its primary mode and the codec claim
 is scoped to what the numbers support.
 Test case: **TC-21** (T-32), supported by **TC-19** (T-30).
 
 **C-20. The compact wire format cuts session overhead materially
-against the recorded MPCodec device format.**
+against the recorded codec device format.**
 Status: **PROVEN in prototype accounting** (2026-12-02 record:
 135,520 -> 52,080 bits per 160-chunk session, -61.6%, ACKs 41,472
 -> 160 bits; plaintext prototype, no encryption charged, short
@@ -348,7 +348,7 @@ under FR-040 with its evidence; if the failing feature is core
 by the owner before the carrier ships.
 Test case: **TC-25** (T-38).
 
-**C-25. The public build contains no MPCodec code and loses no
+**C-25. The public build contains no codec code and loses no
 non-codec feature.**
 Status: **OPEN** (the boundary is specified at FR-043; no build
 exists yet).

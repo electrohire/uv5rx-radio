@@ -3,9 +3,9 @@ SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Feature Specification: UV-5RX MPCodec Radio (own-controller build)
+# Feature Specification: UV-5RX Radio (own-controller build)
 
-**Feature Branch**: `001-uv5rx-mpcodec-radio`
+**Feature Branch**: `001-uv5rx-radio`
 **Created**: 2026-12-21
 **Status**: Draft, owner-directed 2026-12-21
 **Input**: Owner order 2026-12-21: spec the ESP32-S3 controller replacement for
@@ -44,11 +44,11 @@ and the unit 1 records under `hidden_files/uv-5rx-teardown/dumps/2026-12-19-unit
 
 ## User Scenarios & Testing
 
-### User Story 1 - A phone-free MPCodec radio in the UV-5RX case (Priority: P1)
+### User Story 1 - A phone-free codec radio in the UV-5RX case (Priority: P1)
 
 A licensed amateur operator carries the modified UV-5RX with no phone, no
 laptop, and no infrastructure. The radio wakes on a pre-agreed rendezvous
-schedule, exchanges MPCodec semantic messages with a peer unit over the
+schedule, exchanges codec semantic messages with a peer unit over the
 FD6818B FSK modem at the lowest energy per delivered message the link allows,
 identifies itself as required on amateur bands, and otherwise sleeps. Between
 rendezvous windows the radio must survive 10 days on its 13.32 Wh pack.
@@ -209,7 +209,7 @@ or unknown-with-fallback.
   one 3-wire bus, and the stock chip contributes nothing the design
   needs. Ruled out.
   (d) **STM32N6** is the named step-up only if the on-device recognizer
-  outgrows the ESP32-S3; it is not the starting part, because the MPCodec
+  outgrows the ESP32-S3; it is not the starting part, because the codec
   prototype codebase and toolchain already run on ESP32-S3 (T-Deck) and
   continuity is worth more than the N6's neural accelerator until a
   measurement says otherwise.
@@ -245,7 +245,7 @@ or unknown-with-fallback.
   as a pin table with per-pin evidence.
 - **FR-013**: **Battery sensing.** The stock battery-voltage divider (or
   its absence) is located, its ratio measured, and its ADC point named,
-  so the new firmware's fuel gauge and the MPCodec energy accounting
+  so the new firmware's fuel gauge and the codec energy accounting
   price against measured pack voltage on this unit.
 - **FR-014**: **Keys and controls.** PTT, the side keys, and the volume
   knob (switch and wiper, as an analog input if it is a potentiometer)
@@ -311,7 +311,7 @@ or unknown-with-fallback.
   unusable, the wired K1/UART path (FR-016) must still accept a bench
   reflash of a signed image. OTA is the field path, not the only path.
 
-**MPCodec integration**
+**Codec integration**
 
 - **FR-030**: **PHY.** The FD6818B's built-in FSK packet modem
   (registers 0x58-0x5F: preamble and sync word, hardware CRC, TX/RX
@@ -338,8 +338,8 @@ or unknown-with-fallback.
   CRC-based integrity only, station identification in every session,
   licensed control operators, and operation inside authorized data
   segments (starting segment 223.52-223.64 MHz), bandwidth, and
-  spurious limits. The encrypted MPCodec envelope used elsewhere in
-  the MPCodec program is **never** transmitted on amateur bands; it is
+  spurious limits. The codec's encrypted envelope used elsewhere in
+  the codec program is **never** transmitted on amateur bands; it is
   confined to shielded bench testing or another lawful authorization.
 - **FR-033**: **Rendezvous and energy scheduling are the headline
   behavior.** The firmware's first-class job is energy per intelligible
@@ -437,7 +437,7 @@ or unknown-with-fallback.
 - Encrypted transmission on amateur bands, in any mode.
 - A production product, a second radio model, or a kit for other
   owners' radios.
-- The MPCodec wire-format redesign owned by the main MPCodec program;
+- The codec wire-format redesign owned by the main codec program;
   this spec consumes the exact codec and wire format as its input.
 
 ## Amendment 1 (2026-12-21): public open-source scope, rev-1 stock parity + BLE + Android app, proprietary codec boundary
@@ -445,9 +445,9 @@ or unknown-with-fallback.
 **Owner ruling, 2026-12-21 12:28 ET.** Four points, recorded verbatim in
 substance:
 
-1. **MPCodec stays proprietary, in its own private repo. Everything
+1. **The Axiovex codec stays proprietary, in its own private repo. Everything
    else in this project is open source; the project repo
-   (electrohire/uv5rx-mpcodec-radio) is public.**
+   (electrohire/uv5rx-radio) is public.**
 2. **Revision 1 of the new firmware works exactly as the stock radio
    works (full stock feature parity) with BLE + phone app coupling
    added**, giving our own interface on the phone. The app is an
@@ -455,7 +455,7 @@ substance:
 3. **The project is an open design**: same radio, full detailed
    breakdown and mod instructions, more photos coming, docs kept
    current.
-4. **MPCodec enters only through the owner's own build process**: the
+4. **The Axiovex codec enters only through the owner's own build process**: the
    codec is an optional component behind a defined interface. The
    public build produces the complete system (stock parity + BLE +
    app, including a plain data mode over the FSK modem) **without**
@@ -466,18 +466,18 @@ substance:
 ### What this amendment changes, and what it flags
 
 - **Rev-1 is now the stock-parity + BLE + app build** (User Story 4,
-  FR-040 to FR-042). The MPCodec integration of FR-030 to FR-034 and
+  FR-040 to FR-042). The codec integration of FR-030 to FR-034 and
   the FR-031 gate remain in force **for the owner's private build**;
   they are no longer rev-1 deliverables, and the gate is only claimed
   on a build that contains the codec component.
 - **Superseded placement, flagged not silently rewritten**: task T-30
   and plan section D-5 (and the plan's source-structure line) placed
-  the exact codec in `components/mpcodec` inside this build. Under
+  the exact codec in `components/codec` inside this build. Under
   this amendment the public tree carries only the codec **interface**
   and a **null-codec stub** (FR-043); the codec itself is integrated
   only in the owner's private build. T-30 is amended by T-40.
 - **Priority tension, flagged**: User Story 1 describes a phone-free
-  MPCodec radio as the project's reason to exist, and it remains the
+  codec radio as the project's reason to exist, and it remains the
   program's end goal for the owner's build. The ruling makes rev-1 a
   phone-coupled stock-parity radio. Both stand; the ruling's
   sequencing governs rev-1.
@@ -500,7 +500,7 @@ behaves exactly as the stock radio did (every stock feature working,
 standalone, from its own face), and additionally couples over BLE to
 the project's Android app, which presents the full radio interface on
 the phone: both VFOs, channel programming, the full settings set, and
-live telemetry. No part of this requires the MPCodec component.
+live telemetry. No part of this requires the codec component.
 
 **Independent Test**: the TC-25 parity matrix run feature by feature
 against a stock unit, and a TC-27 app session driving every control
@@ -618,8 +618,8 @@ surface the matrix covers.
 
 **Codec component boundary (the proprietary line)**
 
-- **FR-043**: **Codec component boundary.** MPCodec is proprietary
-  and lives only in the owner's private MPCodec repository. The
+- **FR-043**: **Codec component boundary.** The Axiovex codec is proprietary
+  and lives only in the owner's private codec repository. The
   public repo defines the codec **component interface** (a
   message-codec interface in the firmware tree: capability query,
   encode message to wire frames, decode wire frames to message,
@@ -675,4 +675,4 @@ surface the matrix covers.
   review: every identification and connection step in it can be
   followed from the documents and photographs alone.
 
-**Amendment 2 (2026-12-21, ownership):** On the owner's ruling, this project is an ElectroHire, Inc. open-source project; the repository home is electrohire/uv5rx-mpcodec-radio (transferred from the AXIOVEX organization the same day). MPCodec is proprietary to Axiovex Systems, LLC, lives in its own private repository (AXIOVEX/mpcodec), and enters this project only through the owner's private build under FR-043.
+**Amendment 2 (2026-12-21, ownership):** On the owner's ruling, this project is an ElectroHire, Inc. open-source project; the repository home is electrohire/uv5rx-radio (transferred from the AXIOVEX organization the same day). The Axiovex codec is proprietary to Axiovex Systems, LLC and lives in its own private repository (the Axiovex codec plugin repo), and enters this project only through the owner's private build under FR-043.

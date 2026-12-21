@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # Contributing
 
-Thank you for your interest in the UV-5RX MPCodec Radio project.
+Thank you for your interest in the UV-5RX Radio project.
 This is a hardware reverse-engineering and firmware project, and its
 value rests on the quality of its evidence. Contributions that meet
 the standards below are welcome, whether they are captures, code,

@@ -3,11 +3,11 @@ SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# The UV-5RX journey: from a $19.99 handheld to an MPCodec radio
+# The UV-5RX journey: from a $19.99 handheld to a codec radio
 
 **What this document is.** The complete, dated record of one project:
 taking a Baofeng UV-5RX handheld radio bought at Micro Center for
-$19.99 and turning it into a phone-free radio that speaks MPCodec, a
+$19.99 and turning it into a phone-free radio that speaks the Axiovex codec, a
 semantic voice codec that sends the meaning of a message instead of
 its waveform, at the lowest energy per intelligible message we can
 manage. This log is written to be the source record for a future
@@ -34,7 +34,7 @@ ends up governing the entire design.
 
 ## Glossary
 
-- **MPCodec**: the owner's semantic codec program. Sender and
+- **The Axiovex codec**: the owner's semantic codec program. Sender and
   receiver share a model of what can be said; only the small
   residual that picks out the actual message is transmitted.
 - **Codec gate**: the project's standing pass/fail test for whether
@@ -64,7 +64,7 @@ ends up governing the entire design.
 ## 2026-12-16: the question, and the route not taken
 
 The project began with a question from the owner: how would you
-hack a Baofeng UV-5RX to support MPCodec?
+hack a Baofeng UV-5RX to support the Axiovex codec?
 
 The obvious first answer was an external modem: keep the radio
 stock, plug a small computer into its speaker/microphone jack, and
@@ -76,7 +76,7 @@ digital data path inside the radio. The external-modem route has
 never been re-presented as the recommendation since.
 
 So the real question became: can this specific $19.99 radio become
-an MPCodec radio from the inside, and can it be remarkable in
+a codec radio from the inside, and can it be remarkable in
 energy per intelligible message rather than merely functional?
 
 A plan was written the same day
@@ -101,8 +101,8 @@ chip, no schematic, and no internal photographs. CHIRP places the
 5RX in its WP970I driver family with an 8 KiB configuration space.
 Nothing about the actual silicon was known.
 
-**The MPCodec record the project started from (proven, from the
-program's own records).** The only MPCodec rates ever authenticated
+**The codec record the project started from (proven, from the
+program's own records).** The only codec rates ever authenticated
 on air on real hardware were 202.80 and 213.15 bits per second
 (pooled 207.91 bit/s, measured 2026-11-03, on ESP32-S3 T-Deck-class
 prototype units). Host-side constructions had reached a median of
@@ -182,7 +182,7 @@ the relevant bands with sharing constraints; the recommended
 starting segment is 223.52-223.64 MHz. The 420-430 MHz range is to
 be avoided near the owner's Michigan location. Two rules from this
 research govern everything after: initial RF work is cabled,
-attenuated, or into dummy loads only; and MPCodec's encrypted
+attenuated, or into dummy loads only; and the codec's encrypted
 envelope must never be transmitted on US amateur bands. The
 amateur profile is plaintext, publicly documented, with station
 identification and licensed operators. The encrypted form belongs
@@ -455,7 +455,7 @@ established what the RF chip is, with one twist:
   BK4829 datasheet, several working open-source drivers, and a
   control bus of the familiar 3-wire kind (chip select, clock,
   one bidirectional data line).
-- Most importantly for MPCodec: a **full FSK packet modem at
+- Most importantly for the codec: a **full FSK packet modem at
   registers 0x58-0x5F**, with sync bytes, hardware CRC, transmit
   and receive FIFOs, 1.2K and 2.4K FSK plus FFSK modes. The data
   engine the codec needs is already in the silicon.
@@ -490,7 +490,7 @@ thesis, energy:
   factor of about 50.
 - The ESP32-S3 deep-sleeps at about 10 microamps, wakes on a
   schedule or an interrupt, and bursts only while decoding. It is
-  also the silicon the MPCodec T-Deck prototypes already run, so
+  also the silicon the codec T-Deck prototypes already run, so
   the codec work carries over.
 - The FD6818B does the RF and the modem in hardware, so the
   controller's compute load is the bus, the exact codec (8.6 KB of
@@ -510,7 +510,7 @@ log). He also added a hard requirement, recorded verbatim:
 **OTA updates are required, and BLE OTA too.** A radio whose
 controller can only be updated on a bench cannot carry a research
 codec whose wire format is still evolving. The specification
-package (`specs/001-uv5rx-mpcodec-radio/`) therefore treats OTA
+package (`specs/001-uv5rx-radio/`) therefore treats OTA
 as a first-class requirement: A/B partitions, signed images,
 automatic rollback on a failed health check, BLE OTA as the
 infrastructure-free field path, Wi-Fi OTA as the bench path,
@@ -571,4 +571,4 @@ after that is in the spec's task list, in order.
 
 ## Ownership note (2026-12-21)
 
-This project was ruled an ElectroHire, Inc. open-source project on 2026-12-21 and the repository was transferred the same day from the AXIOVEX GitHub organization to electrohire/uv5rx-mpcodec-radio. MPCodec itself is proprietary to Axiovex Systems, LLC and lives in its own private repository (AXIOVEX/mpcodec); it is not part of this project. Dated entries above keep the names that were true when they were written.
+This project was ruled an ElectroHire, Inc. open-source project on 2026-12-21 and the repository was transferred the same day from the AXIOVEX GitHub organization to electrohire/uv5rx-radio. The Axiovex codec itself is proprietary to Axiovex Systems, LLC and lives in its own private repository (the Axiovex codec plugin repo); it is not part of this project. Dated entries above keep the names that were true when they were written. In this public edition the codec is referred to generically, by the owner's ruling of the same day; its name lives in the Axiovex codec plugin repo.

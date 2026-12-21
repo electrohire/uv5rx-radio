@@ -3,17 +3,17 @@ SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Implementation Plan: UV-5RX MPCodec Radio (own-controller build)
+# Implementation Plan: UV-5RX Radio (own-controller build)
 
-**Branch**: `001-uv5rx-mpcodec-radio` | **Date**: 2026-12-21 | **Spec**: [spec.md](./spec.md)
-**Input**: Feature specification from `specs/001-uv5rx-mpcodec-radio/spec.md`
+**Branch**: `001-uv5rx-radio` | **Date**: 2026-12-21 | **Spec**: [spec.md](./spec.md)
+**Input**: Feature specification from `specs/001-uv5rx-radio/spec.md`
 
 ## Summary
 
 Replace the UV-5RX's undocumented OTP stock MCU (KDHM8F3K8) with an
 ESP32-S3 module that drives the radio's FD6818B RF transceiver (BK4829
 register-compatible, FSK packet modem in silicon) directly, running the
-MPCodec exact codec and rendezvous/energy transport on top. The work is
+exact codec and rendezvous/energy transport on top. The work is
 evidence-first: a complete signal census from bus captures of the stock
 firmware precedes any board design; a flying-wire prototype precedes the
 carrier; signed A/B OTA with BLE as the field path is designed in from
@@ -94,7 +94,7 @@ Project governance (from the program's standing rules and the RE plan):
 ### Documentation (this feature)
 
 ```text
-specs/001-uv5rx-mpcodec-radio/
+specs/001-uv5rx-radio/
 ├── spec.md              # requirements (FR-001..FR-035, K-1..K-8)
 ├── plan.md              # this file
 ├── tasks.md             # ordered task list with acceptance checks
@@ -111,7 +111,7 @@ hidden_files/uv-5rx-teardown/
 │                        #      register census, pinout table, signal census doc
 ├── firmware/            # NEW: ESP-IDF project
 │   ├── components/fd6818b/   # RF driver from census data
-│   ├── components/mpcodec/   # exact codec + C99 transport core (imported)
+│   ├── components/codec/   # exact codec + C99 transport core (imported)
 │   ├── components/ota/       # BLE + Wi-Fi OTA, signature and health logic
 │   └── main/                 # rendezvous scheduler, UI, power management
 └── gate/                # existing + NEW: frozen corpus, gate harness runs
@@ -230,7 +230,7 @@ protocol tooling is modified.
   update-plus-confirmation interval; it offers the next safe window
   instead.
 
-### D-5 MPCodec integration
+### D-5 Codec integration
 
 - PHY: FD6818B modem in FSK 1.2K mode first (FFSK and 2.4K are
   measured variants, tasks T-24), sync word and preamble from the
@@ -241,7 +241,7 @@ protocol tooling is modified.
   codec <-> message store. Rendezvous scheduler owns the radio's
   state machine; the codec never keys the transmitter directly.
 - The exact codec integration owed by the program (phrase copy,
-  continuations, domain packs) lands in `components/mpcodec` before
+  continuations, domain packs) lands in `components/codec` before
   the gate run (task T-26), with the host gate harness re-run on the
   integrated build before any on-air claim.
 - Amateur profile (FR-032) is a build-time and run-time property:
@@ -269,7 +269,7 @@ protocol tooling is modified.
 | Custom carrier PCB (stage 2) | The stock MCU footprint is the only mechanically sound way to put a module in this case long-term | Flying wires forever: unreliable in a carried radio, and the paper's build must be reproducible |
 | BLE OTA stack on a power-starved build | Owner requirement (2026-12-21); BLE is windowed and off by default so the budget holds | Cable-only updates fail FR-020 outright |
 | Two RF receive paths for packet tests before a second build | The 1,000-frame and gate tests need a peer before two carriers exist | Delaying all RF tests until two full builds exist serializes the whole program behind the hardest step |
-| Recognizer kept in scope at all | It is the difference between a text terminal and the MPCodec speech claim; kept small (command/phrase class) and burst-budgeted | Dropping it silently would re-scope the project's headline without an owner ruling |
+| Recognizer kept in scope at all | It is the difference between a text terminal and the codec speech claim; kept small (command/phrase class) and burst-budgeted | Dropping it silently would re-scope the project's headline without an owner ruling |
 
 ## Risks carried openly
 
@@ -290,14 +290,14 @@ protocol tooling is modified.
 ## Amendment 1 note (2026-12-21): codec placement superseded
 
 Under the owner's 2026-12-21 12:28 ET ruling (spec Amendment 1,
-FR-043), the source-structure line `components/mpcodec/ # exact
+FR-043), the source-structure line `components/codec/ # exact
 codec + C99 transport core (imported)` and section D-5's statement
-that the exact codec "lands in `components/mpcodec`" are
+that the exact codec "lands in `components/codec`" are
 **superseded for the public tree**. The public firmware tree
 carries `components/codec_if/` (the codec component interface) and
 a null-codec implementation; the C99 transport core stays public
 (it is transport, not the codec). The proprietary codec component
-is supplied only to the owner's build, from the private MPCodec
+is supplied only to the owner's build, from the private codec
 repo, by build-time overlay (task T-40). D-5's stack description
 otherwise stands, read with "exact codec" meaning "the codec
 component behind the interface, present only in owner builds".

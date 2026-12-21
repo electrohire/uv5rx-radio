@@ -3,13 +3,13 @@ SPDX-FileCopyrightText: 2026 ElectroHire, Inc.
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# UV-5RX MPCodec Radio
+# UV-5RX Radio
 
 An open reverse-engineering and firmware project that rebuilds a
 $19.99 Baofeng UV-5RX handheld around a new controller: first as a
 full stock-parity radio with BLE and a phone app (revision 1, fully
-open), and, in its owner's private builds, as a low-energy MPCodec
-radio. MPCodec is a semantic voice codec: sender and receiver share
+open), and, in its owner's private builds, as a low-energy codec
+radio. The Axiovex codec is a semantic voice codec: sender and receiver share
 a model of what can be said, so only the small residual that picks
 out the actual message crosses the air. This project gives that
 codec a real radio body, and gives everyone else the complete
@@ -34,8 +34,7 @@ the system it describes is complete without anything proprietary:
   firmware reproduces the stock radio's full feature set on the new
   controller, adds BLE coupling and the phone app, and includes a
   documented plain data mode over the FSK modem.
-- **Not open (not in this repo): MPCodec itself.** The MPCodec
-  codec is proprietary and lives in its owner's private repository.
+- **Not open (not in this repo): the Axiovex codec itself.** The codec is proprietary and lives in its owner's private repository.
   The firmware treats it as an optional component behind a defined
   interface: the public build links a null-codec stub and loses no
   non-codec feature; the owner's own build process adds the codec
@@ -77,7 +76,7 @@ chip ID readback on this unit (register 0x00, expected 0x4829), the
 stock MCU pinout trace, and the full signal census. Then a
 flying-wire ESP32-S3 prototype, the modem and OTA work, and
 **revision 1: full stock feature parity plus BLE coupling and the
-Android app** (spec Amendment 1, 2026-12-21). The MPCodec gate run
+Android app** (spec Amendment 1, 2026-12-21). The codec gate run
 follows on the owner's private build only, and a carrier board
 closes the program. The full specification is in
 [`specs/`](specs/), and the complete dated project record is
@@ -120,7 +119,7 @@ the records cite their SHA-256 hashes instead.
    working on the new controller (parity matrix against a stock
    unit), the BLE coupling protocol, and the Android app.
 7. **Codec integration and the gate (owner's build only)** — the
-   proprietary MPCodec component added by the owner's private build
+   proprietary codec component added by the owner's private build
    process; the frozen-corpus gate run on real silicon; the 72-hour
    standby run. The public build ships the same system with the
    plain data mode and no codec.

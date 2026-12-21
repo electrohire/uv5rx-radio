@@ -16,7 +16,7 @@ frame-approval gate is satisfied as of that date.
 
 Product frame: rev-1 firmware behaves exactly like the stock radio, plus BLE
 coupling to this Android app as the phone interface. The public open-source
-build is complete without MPCodec. WF-APP-10 is the owner's private codec
+build is complete without the codec. WF-APP-10 is the owner's private codec
 build variant and is labeled as such on the frame itself.
 
 | Frame | File | Purpose | Approval |
@@ -30,7 +30,7 @@ build variant and is labeled as such on the frame itself.
 | WF-APP-07 | WF-APP-07-status.html | Status: battery, RSSI, board temp, identity/firmware (incl. FD6818B ID readback), BLE link, self-test | APPROVED 2026-12-21 |
 | WF-APP-08 | WF-APP-08-firmware-update.html | OTA over BLE (field) or Wi-Fi (bench): phases, progress, preconditions, rollback note | APPROVED 2026-12-21 |
 | WF-APP-09 | WF-APP-09-data-messages.html | Public build messaging: plain text over the FSK modem, delivery states, energy per message | APPROVED 2026-12-21 |
-| WF-APP-10 | WF-APP-10-semantic-messages-private.html | PRIVATE BUILD VARIANT: MPCodec conversation view with semantic indicators and session gate gauge | APPROVED 2026-12-21 |
+| WF-APP-10 | WF-APP-10-semantic-messages-private.html | PRIVATE BUILD VARIANT: codec conversation view with semantic indicators and session gate gauge | APPROVED 2026-12-21 |
 
 Superseded frames (kept for the record, not approved to build from):
 

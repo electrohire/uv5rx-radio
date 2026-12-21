@@ -151,7 +151,7 @@ Applies only if the marking identifies a flash-based MCU (for example a Cortex-M
 
 ### Route (b): replacement or piggyback controller driving the RF chip directly
 
-If the stock MCU is OTP, the RF chip does not care who talks to it. A modern flash MCU (a Cortex-M0+/M4 class part, or the ESP32-S3 class MPCodec already uses on other hardware) is wired to the RF chip's control bus, the power-control lines, and as much of the rest of the board as we choose to adopt, using the recovered register map as its driver specification. Two sub-variants:
+If the stock MCU is OTP, the RF chip does not care who talks to it. A modern flash MCU (a Cortex-M0+/M4 class part, or the ESP32-S3 class the codec already uses on other hardware) is wired to the RF chip's control bus, the power-control lines, and as much of the rest of the board as we choose to adopt, using the recovered register map as its driver specification. Two sub-variants:
 
 - **Piggyback:** the new controller is added alongside the stock board, the stock MCU is held in reset or its bus lines are isolated (series resistors lifted or traces cut on the sacrificial unit), and the new controller drives the RF chip, reads the keypad matrix, and drives the LCD if its interface is decoded (section 1, item 5). The stock battery, case, speaker, and RF front end are reused.
 - **Replacement:** the stock MCU is removed and the new controller takes its footprint area on flying leads or a small carrier board. Electrically the same project as the piggyback with worse mechanics; chosen only if the piggyback cannot physically fit.
@@ -160,7 +160,7 @@ Cost: a controller board or module, fine soldering on the sacrificial unit, and 
 
 ### Route (c): RF front end only, our own controller and board
 
-The fallback if the board resists route (b): harvest the RF section conceptually rather than physically. The register map and the measured front-end behavior (filters, PA, band switching) become the specification for a radio built around the same RF chip class on our own board, or the recovered knowledge feeds the existing MPCodec hardware program directly and the UV-5RX returns to being a stock radio. Cost: highest, and it is no longer a UV-5RX project in any meaningful sense. Preserves: knowledge only. Loses: the radio, the case, the price point, and the original premise. This route is listed for completeness; it is the documented stop, not a recommendation.
+The fallback if the board resists route (b): harvest the RF section conceptually rather than physically. The register map and the measured front-end behavior (filters, PA, band switching) become the specification for a radio built around the same RF chip class on our own board, or the recovered knowledge feeds the existing codec hardware program directly and the UV-5RX returns to being a stock radio. Cost: highest, and it is no longer a UV-5RX project in any meaningful sense. Preserves: knowledge only. Loses: the radio, the case, the price point, and the original premise. This route is listed for completeness; it is the documented stop, not a recommendation.
 
 **Recommendation (recommended):** evaluate the gate the moment the MCU marking is read. If it is a flash part, route (a). If it is OTP class, stop and take route (b) to Tristen as a separate decision with the register-map work (sections 2 and 4) as its justification, because that decision is really "build a new radio inside this case" and should be made with open eyes. Do not drift into route (b) as if it were still the firmware spike.
 

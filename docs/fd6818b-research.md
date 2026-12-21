@@ -192,7 +192,7 @@ and the BK4829 datasheet
   ≈ value/2 − 160); register 0x62 gives post-ADC signal strength; squelch
   thresholds and delays are in 0x78 and 0x4D–0x4F, with squelch state in
   0x0C bit 1.
-- **FSK modem (the MPCodec-relevant block)**: registers 0x58–0x5F implement a
+- **FSK modem (the codec-relevant block)**: registers 0x58–0x5F implement a
   complete packet modem — FSK 1.2K/2.4K, FFSK 1200/1800 and 1200/2400, and
   NOAA SAME modes; programmable preamble and up to 4 sync bytes (0x5A/0x5B);
   optional hardware CRC (0x5C); TX FIFO 128 words and RX FIFO through the
