@@ -323,3 +323,10 @@ T-40 gates any public release tag. T-39's build step is gated on
 wireframe approval by frame name. T-38 closes only on the carrier
 build (T-36). T-42 precedes T-39's build step. T-41 runs at every
 phase close (FR-045), not once.
+
+## Phase 9 (Amendment 3, provisional, 2026-12-21)
+
+- **T-43** KISS TNC over BLE (FR-047): implement the KISS framing on the BLE coupling; interop-test against APRSdroid and WoAD (C-28).
+- **T-44** CHIRP retention (FR-048): keep the clone-protocol server in the replacement firmware against the parity memory layout; round-trip test with the real CHIRP (C-29).
+- **T-45** CAT over USB serial (FR-049): first extension after rev 1; Hamlib/flrig control of frequency, mode, and PTT; the USB audio question is a carrier-board input, not part of this task.
+
