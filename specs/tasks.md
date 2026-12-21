@@ -274,6 +274,15 @@ still runs, against the owner's build.
   record). Then build the app in the public repo (`apps/android/`)
   against the FR-041 protocol: VFO control, channel programming,
   settings, telemetry, BLE OTA flow.
+  *Gate status (2026-12-21)*: the frame-approval gate is SATISFIED.
+  The owner approved all 10 frames by name (WF-APP-01..WF-APP-10) on
+  2026-12-21, with 3 rulings: (1) phone PTT kept as drawn on
+  WF-APP-02; (2) out-of-band entry is warn-and-allow for receive with
+  a hard block on transmit, and WF-APP-03 was redrawn to that behavior
+  as WF-APP-03-frequency-keypad-warn-allow.html, the approved frame of
+  record (the original WF-APP-03 frame is superseded and kept for the
+  record); (3) the occupied-slot save warning on WF-APP-05 stands as
+  drawn. Approval of record: docs/app-wireframes/INDEX.md.
   *Acceptance*: the TC-27 session passes end to end with the
   approved frames matching the shipped surfaces. (FR-042; TC-27)
 - [ ] **T-40 Codec component boundary.** Implement the FR-043 codec
