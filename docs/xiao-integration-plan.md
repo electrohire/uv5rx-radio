@@ -7,13 +7,27 @@ SPDX-License-Identifier: Apache-2.0
 
 **Status: PLAN, 2026-12-22. Nothing in this document has been performed.**
 Owner decision 2026-12-22: the development controller is the Seeed XIAO
-ESP32-S3 (no camera; the plain board, not the Sense). The final carrier
-board uses a WROOM-1 class ESP32-S3 module in the same firmware. This
-plan covers how the XIAO integrates with the stock 5RM3 board during
-bring-up: what happens in what order, how the keypad and front board are
-handled, how the XIAO is wired to the vacated MCU footprint, and how USB
-and data move. It assumes the FD6818B connection guide and the capture
-matrix already on file.
+ESP32-S3 (no camera). The final carrier board uses a WROOM-1 class
+ESP32-S3 module in the same firmware. This plan covers how the XIAO
+integrates with the stock 5RM3 board during bring-up: what happens in
+what order, how the keypad and front board are handled, how the XIAO is
+wired to the vacated MCU footprint, and how USB and data move. It
+assumes the FD6818B connection guide and the capture matrix already on
+file.
+
+**Hardware on hand (owner photos, 2026-12-22):** the owner's unit is
+the XIAO ESP32-S3 **Sense** variant, not the plain board. His photos
+show the Sense main board (camera B2B connector and U.FL antenna socket
+on the shield side; MTDO/MTDI/MTCK/MTMS JTAG pads, USB D+/D- pads, and
+the D0-D10 castellations on the underside) and its plug-in expansion
+board (silkscreen "XIAO ESP32S3 Exp. Board v1.1", with the camera FPC
+connector, a microSD slot, a PDM microphone, and D11/D12 breakout
+labels). The camera is NOT used by this project, per the owner's
+ruling; the Sense is simply the board he has. That turns out to matter
+for pin count: the Sense routes a second and third tier of GPIOs to
+connectors and pads that the plain board does not expose at all, and
+section 2's budget is built in those three tiers (revision added
+2026-12-22).
 
 ## 1. Order of operations (binding)
 
@@ -61,59 +75,172 @@ is built from.
 
 **Integration.** The keypad rows and columns, the side keys, and the LCD
 control lines all terminate at the QFP-44 footprint, so they are all
-reachable from the pads after removal. The problem is pin count: the
-XIAO breaks out only 11 GPIOs, and the timing-critical and analog lines
-already claim most of them. The slow digital lines therefore go on an
-I2C GPIO expander:
+reachable from the pads after removal. The problem is pin count, and
+the Sense on hand changes the arithmetic: its GPIOs are reachable in
+three tiers, not one.
 
-- **Expander: MCP23017 class, 16 lines.** It carries the keypad matrix,
-  the side keys, the LCD control lines, the LCD backlight, and PTT
-  sense. Its interrupt-on-change output is wired to a native S3 pin, so
-  a keypress or PTT press asserts the interrupt and wakes the S3 from
-  deep sleep; the firmware then reads the expander over I2C to learn
-  which line changed. The expander stays powered in sleep (its
-  quiescent draw is in the microamp range, inside the standby budget)
-  because it is the wake source.
-- **The FD6818B bus stays on native S3 pins.** The 3-wire bus is the one
-  interface whose timing the replacement firmware must reproduce
-  faithfully, so SCK, SCN, and SDATA never go through an expander.
+### The three tiers of XIAO I/O
 
-### Proposed pin budget
+**Tier 1: the 11 castellated pins (D0-D10).** The pins on the board
+edges, the same 11 the plain XIAO breaks out. Full-featured: ADC on
+most, touch, and, being GPIO1-10 class pins (plus the UART pair), the
+ones that can serve as deep-sleep wake sources. This is the tier the
+original budget was built on, and it is still where the timing-critical
+and analog lines belong.
 
-Native XIAO ESP32-S3 pins (11 broken out; USB D-/D+ are dedicated S3
-pins, GPIO19/20, and are not part of this budget):
+**Tier 2: the 4 underside JTAG pads (+4, 15 native total).** The
+underside of the main board carries test pads labeled MTDO, MTDI,
+MTCK, MTMS. Per Seeed's XIAO ESP32-S3 pin multiplexing documentation
+these are plain ESP32-S3 GPIOs: MTDO = GPIO40, MTDI = GPIO41, MTCK =
+GPIO39, MTMS = GPIO42. They are the chip's JTAG signals, and they are
+usable as general digital I/O whenever pad JTAG is not in use, which
+for this project is always: the S3's debugging and flashing run over
+the built-in USB Serial/JTAG controller on the native USB pins
+(GPIO19/20), independently of the pad interface, so committing the
+pads to GPIO costs nothing the project uses. Seeed itself assigns
+these same GPIOs to the Sense's own peripherals (below), which is as
+close to a vendor blessing as repurposed pads get. Their limits, all
+verified against the chip and Seeed's documentation:
+
+- **Digital only, no ADC.** GPIO39-42 are not ADC channels on the
+  ESP32-S3 (ADC1 is GPIO1-10, ADC2 is GPIO11-20). Seeed's own caution
+  confirms GPIO41/42 do not support ADC despite the D11/D12 "analog"
+  labeling in some of their tables.
+- **Not deep-sleep wake sources.** Deep-sleep wake on the S3 works
+  only on RTC GPIOs (GPIO0-21). Nothing on Tier 2 can wake the radio;
+  wake stays a Tier 1 job.
+- **Good for:** LCD control lines, status lines, backlight, side keys,
+  and spares for the FD6818B bus. Anything digital, non-wake, and
+  tolerant of a hand-soldered joint.
+- **Soldering note:** these are small flat test pads, not
+  castellations. Fine magnet wire (the same 30 AWG enamel as the QFP
+  work), soldered under magnification, with Kapton and strain relief
+  as in section 3. On the Sense, note that GPIO41 and GPIO42 are also
+  the expansion board's D11 and D12 (next paragraph): the pads and the
+  expansion board are two doors to the same two pins, not four pins.
+
+**The expansion board's D11/D12 are Tier 2 pins, not new pins.** The
+Sense expansion board (v1.1, in hand) labels two breakouts D11 and
+D12. Per Seeed, D11 = GPIO42 and D12 = GPIO41, the MTMS and MTDI nets.
+On the expansion board they are connected to its PDM microphone (CLK =
+GPIO42, DATA = GPIO41) through jumpers J1/J2; cutting that connection
+frees D11/D12 and gives up the microphone. The project does not use
+the Sense microphone (the radio's own mic line is the audio source),
+so on the bench the expansion board is a solderless way to reach
+GPIO41/42. It adds no pins beyond Tier 2 and must never be counted as
+if it did.
+
+**Tier 3: the camera connector GPIOs (bench resource).** The Sense's
+camera interface carries 14 GPIOs (Seeed's camera documentation): the
+8 DVP data lines Y2-Y9 on GPIO15, 17, 18, 16, 14, 12, 11, 48; PCLK on
+GPIO13; VSYNC on GPIO38; HREF on GPIO47; the camera clock XMCLK on
+GPIO10; and the SCCB control pair on GPIO40 (SDA) and GPIO39 (SCL).
+With no camera fitted, every one of them is a free GPIO in silicon.
+Two of the 14 (GPIO39/40) are the Tier 2 MTCK/MTDO nets again, reached
+through the connector instead of the pads. The genuinely new lines
+are the other 12 (GPIO10-18, 38, 47, 48), which would bring the
+theoretical total to 27 native GPIOs. The same connector system also
+carries one more line worth naming: microSD chip select on GPIO21,
+which the expansion board uses for its SD slot. The honest limit is
+mechanical, not electrical: these lines exist only on a 24-pin FPC
+connector (and the board-to-board connector behind it), and soldering
+to FPC pins inside the radio is impractical. Tier 3 is therefore a
+**bench and prototype resource**, reached with an FPC breakout board
+or the expansion board on the bench, where it is genuinely useful for
+instrumenting bring-up. It enters the in-radio design only if the
+final carrier board adopts the connector, which is a carrier decision
+for later, not a plan assumption now.
+
+### Two configurations, census decides
+
+With Tier 2 counted, the project has 15 real native pins, and the
+MCP23017 expander is demoted from required to **optional**. Both
+configurations below are legitimate; the signal census (the true
+keypad geometry and LCD line count) decides between them, and the
+decision is recorded with the census.
+
+**Configuration A: native only (Tiers 1 + 2, no expander).**
+
+Tier 1 (11):
 
 | Pin use | Count | Notes |
 |---|---|---|
 | FD6818B bus: SCK, SCN, SDATA | 3 | Timing-critical, native only |
-| I2C to expander: SDA, SCL | 2 | The XIAO's default I2C pair |
-| Expander interrupt (INT) | 1 | Wake source from deep sleep |
 | Battery voltage ADC | 1 | Divider point from the census |
 | Mic line ADC | 1 | Recognizer tap (the Axiovex codec, owner build) |
 | Audio PWM out | 1 | Beeps and sidetone class audio |
-| Spare | 2 | Held for census surprises |
+| PTT sense | 1 | On an RTC-capable pin: it is a wake source |
+| Spare / wake-capable reserve | 4 | Keypad wake arrangement lives here if used |
 | **Total** | **11** | |
 
-Expander lines (MCP23017 class, 16):
+Tier 2 (4, all digital, no ADC, no wake):
+
+| Pin use | Count | Notes |
+|---|---|---|
+| LCD control lines | 3 | Count confirmed by the census |
+| LCD backlight | 1 | |
+| **Total** | **4** | |
+
+That leaves the keypad matrix (budgeted 8 lines) and the side keys
+(2) unassigned, and this is where Configuration A earns or loses its
+keep. It closes only if one of these holds after the census: the front
+board needs fewer lines than budgeted (a serial LCD COB, a 4x3
+matrix), freeing Tier 1 spares for the matrix; or the keypad is read
+as an analog resistor ladder on one spare ADC pin (one line for the
+whole keypad, the classic trick, at the cost of no keypress wake from
+deep sleep). If neither holds, Configuration A does not close and the
+project uses Configuration B. That is a census outcome, not a defect
+in this plan.
+
+**Configuration B: native + MCP23017 expander (the tidy answer).**
+
+Tier 1 as in Configuration A, except 2 pins become the expander's I2C
+pair (SDA, SCL, the XIAO's default I2C pins) and 1 pin takes the
+expander's interrupt output, leaving 2 spares. Tier 2 keeps the LCD
+lines as above, or the LCD can move to the expander; either way it
+fits. The expander (16 lines) carries:
 
 | Line use | Count | Notes |
 |---|---|---|
 | Keypad matrix rows + columns | 8 | Geometry confirmed by the census |
 | Side keys | 2 | Monitor and function keys |
-| LCD control lines | 3 | Count confirmed by the census |
+| LCD control lines | 3 | Alternative to Tier 2 placement |
 | LCD backlight | 1 | |
-| PTT sense | 1 | Via interrupt-on-change |
+| PTT sense | 1 | Via interrupt-on-change; or native per Config A |
 | Spare | 1 | |
 | **Total** | **16** | |
 
-Two design notes on this budget. First, PTT sense through the expander
-costs an I2C read of latency between the press and the firmware knowing;
-that is milliseconds and acceptable for keying, but if transmit timing
-work later wants it tighter, PTT sense is the first candidate to move
-onto a native spare. Second, the WROOM-1 carrier does not have the
-XIAO's pin scarcity, so on the final board some expander lines may move
-back to native pins; the firmware keeps the expander driver either way,
-so the two forms stay one codebase.
+The expander's interrupt-on-change output is wired to a native S3 pin,
+so a keypress or PTT press asserts the interrupt and wakes the S3 from
+deep sleep; the firmware then reads the expander over I2C to learn
+which line changed. The expander stays powered in sleep (its
+quiescent draw is in the microamp range, inside the standby budget)
+because it is the wake source. This remains the tidy answer for the
+keypad matrix plus wake interrupt: one part, one bus, every slow line
+in one place, and wake behavior that does not depend on matrix
+gymnastics.
+
+Two design notes that survive both configurations. First, **the
+FD6818B bus stays on native S3 pins** in both: the 3-wire bus is the
+one interface whose timing the replacement firmware must reproduce
+faithfully, so SCK, SCN, and SDATA never go through an expander.
+Second, PTT sense through the expander (Configuration B) costs an I2C
+read of latency between the press and the firmware knowing; that is
+milliseconds and acceptable for keying, but if transmit timing work
+later wants it tighter, PTT sense is the first candidate to move onto
+a native spare, as Configuration A already does. The WROOM-1 carrier
+does not have the XIAO's pin scarcity, so on the final board the line
+assignments rebalance again; the firmware keeps both the native and
+expander drivers either way, so all forms stay one codebase.
+
+**Sources for the tier facts (Seeed Studio, checked 2026-12-22):**
+the XIAO ESP32-S3 pin multiplexing page (JTAG pad table: MTDO =
+GPIO40, MTDI = GPIO41, MTCK = GPIO39, MTMS = GPIO42; D11 = GPIO42,
+D12 = GPIO41; PDM microphone on GPIO41/42; microSD CS on GPIO21; the
+GPIO41/42 no-ADC caution; the J1/J2 microphone note), at
+wiki.seeedstudio.com/xiao_esp32s3_pin_multiplexing/; and the XIAO
+ESP32S3 Sense camera page (the camera slot's 14-GPIO table), at
+wiki.seeedstudio.com/xiao_esp32s3_camera_usage/.
 
 ## 3. Pad wiring method (bring-up form)
 
@@ -202,9 +329,12 @@ with the radio open and a ruler and camera in hand:
    check at the K1 cover; the home session picks between options 1, 2,
    and 3 on measurements, and the pick is recorded as a dated decision
    in this plan's successor note.
-3. **Expander placement.** The MCP23017 class part needs a home that
-   keeps its I2C run short and its 16 lines routable to the footprint;
-   decided with the XIAO placement, not separately.
+3. **Configuration and expander placement.** The census results pick
+   Configuration A or B (section 2). If B, the MCP23017 class part
+   needs a home that keeps its I2C run short and its 16 lines routable
+   to the footprint; decided with the XIAO placement, not separately.
+   Either way, which Tier 2 pads get wired, and whether the expansion
+   board stays in the bench setup, is settled in the same session.
 4. **LCD COB control-line census.** How many lines actually drive the
    front board's LCD driver, and on which pads, is the front board's
    one open unknown. If the census shows the COB interface cannot be
@@ -212,8 +342,8 @@ with the radio open and a ruler and camera in hand:
    display, face parity recorded as an exclusion, and the app becomes
    the primary interface (the path already written into the spec).
 5. **Keypad matrix geometry.** Rows and columns as actually wired,
-   which fixes the expander line allocation in section 2 from a budget
-   to a table.
+   which fixes the section 2 line allocation from a budget to a table
+   and, with the LCD line count, picks Configuration A or B.
 
 When the home session answers these, this plan gets a dated amendment
 with the decisions and the measured pinout table, in the same motion as
